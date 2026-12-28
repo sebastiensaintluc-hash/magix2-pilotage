@@ -1,0 +1,344 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A11D1DA20000000000000201 /* Magix2LidarTestApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000101 /* Magix2LidarTestApp.swift */; };
+		A11D1DA20000000000000202 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000102 /* ContentView.swift */; };
+		A11D1DA20000000000000203 /* ARCameraView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000103 /* ARCameraView.swift */; };
+		A11D1DA20000000000000204 /* DepthBufferConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000104 /* DepthBufferConverter.swift */; };
+		A11D1DA20000000000000205 /* DepthColorizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000105 /* DepthColorizer.swift */; };
+		A11D1DA20000000000000206 /* FeedbackController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000106 /* FeedbackController.swift */; };
+		A11D1DA20000000000000207 /* LidarSessionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000107 /* LidarSessionController.swift */; };
+		A11D1DA20000000000000208 /* StatusBannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000108 /* StatusBannerView.swift */; };
+		A11D1DA20000000000000209 /* SettingsPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000109 /* SettingsPanelView.swift */; };
+		A11D1DA20000000000000210 /* SafetyModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000110 /* SafetyModels.swift */; };
+		A11D1DA20000000000000211 /* DepthFrame.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000111 /* DepthFrame.swift */; };
+		A11D1DA20000000000000212 /* DepthZoneAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000112 /* DepthZoneAnalyzer.swift */; };
+		A11D1DA20000000000000213 /* SafetyFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000113 /* SafetyFilter.swift */; };
+		A11D1DA20000000000000214 /* DepthSimulator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000114 /* DepthSimulator.swift */; };
+		A11D1DA20000000000000220 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000120 /* Assets.xcassets */; };
+		A11D1DA20000000000000221 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000121 /* Preview Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A11D1DA20000000000000006 /* Magix2LidarTest.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Magix2LidarTest.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A11D1DA20000000000000101 /* Magix2LidarTestApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Magix2LidarTest/Magix2LidarTestApp.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA20000000000000102 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Magix2LidarTest/ContentView.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA20000000000000103 /* ARCameraView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Magix2LidarTest/Session/ARCameraView.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA20000000000000104 /* DepthBufferConverter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Magix2LidarTest/Session/DepthBufferConverter.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA20000000000000105 /* DepthColorizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Magix2LidarTest/Session/DepthColorizer.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA20000000000000106 /* FeedbackController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Magix2LidarTest/Session/FeedbackController.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA20000000000000107 /* LidarSessionController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Magix2LidarTest/Session/LidarSessionController.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA20000000000000108 /* StatusBannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Magix2LidarTest/Views/StatusBannerView.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA20000000000000109 /* SettingsPanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Magix2LidarTest/Views/SettingsPanelView.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA20000000000000110 /* SafetyModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Safety/SafetyModels.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA20000000000000111 /* DepthFrame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Safety/DepthFrame.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA20000000000000112 /* DepthZoneAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Safety/DepthZoneAnalyzer.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA20000000000000113 /* SafetyFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Safety/SafetyFilter.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA20000000000000114 /* DepthSimulator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Safety/DepthSimulator.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA20000000000000120 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Magix2LidarTest/Assets.xcassets"; sourceTree = SOURCE_ROOT; };
+		A11D1DA20000000000000121 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Magix2LidarTest/Preview Content/Preview Assets.xcassets"; sourceTree = SOURCE_ROOT; };
+		A11D1DA20000000000000130 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Magix2LidarTest/Info.plist"; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A11D1DA20000000000000004 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A11D1DA20000000000000007 = {
+			isa = PBXGroup;
+			children = (
+				A11D1DA20000000000000008 /* Magix2LidarTest */,
+				A11D1DA2000000000000000A /* Magix2Safety */,
+				A11D1DA20000000000000009 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A11D1DA20000000000000008 /* Magix2LidarTest */ = {
+			isa = PBXGroup;
+			children = (
+				A11D1DA20000000000000101 /* Magix2LidarTestApp.swift */,
+				A11D1DA20000000000000102 /* ContentView.swift */,
+				A11D1DA2000000000000000B /* Session */,
+				A11D1DA2000000000000000C /* Views */,
+				A11D1DA20000000000000120 /* Assets.xcassets */,
+				A11D1DA20000000000000121 /* Preview Assets.xcassets */,
+				A11D1DA20000000000000130 /* Info.plist */,
+			);
+			path = Magix2LidarTest;
+			sourceTree = "<group>";
+		};
+		A11D1DA2000000000000000B /* Session */ = {
+			isa = PBXGroup;
+			children = (
+				A11D1DA20000000000000103 /* ARCameraView.swift */,
+				A11D1DA20000000000000104 /* DepthBufferConverter.swift */,
+				A11D1DA20000000000000105 /* DepthColorizer.swift */,
+				A11D1DA20000000000000106 /* FeedbackController.swift */,
+				A11D1DA20000000000000107 /* LidarSessionController.swift */,
+			);
+			path = Session;
+			sourceTree = "<group>";
+		};
+		A11D1DA2000000000000000C /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				A11D1DA20000000000000108 /* StatusBannerView.swift */,
+				A11D1DA20000000000000109 /* SettingsPanelView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		A11D1DA2000000000000000A /* Magix2Safety */ = {
+			isa = PBXGroup;
+			children = (
+				A11D1DA20000000000000110 /* SafetyModels.swift */,
+				A11D1DA20000000000000111 /* DepthFrame.swift */,
+				A11D1DA20000000000000112 /* DepthZoneAnalyzer.swift */,
+				A11D1DA20000000000000113 /* SafetyFilter.swift */,
+				A11D1DA20000000000000114 /* DepthSimulator.swift */,
+			);
+			name = Magix2Safety;
+			path = Sources/Magix2Safety;
+			sourceTree = "<group>";
+		};
+		A11D1DA20000000000000009 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A11D1DA20000000000000006 /* Magix2LidarTest.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A11D1DA20000000000000002 /* Magix2LidarTest */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A11D1DA2000000000000000D /* Build configuration list for PBXNativeTarget "Magix2LidarTest" */;
+			buildPhases = (
+				A11D1DA20000000000000003 /* Sources */,
+				A11D1DA20000000000000004 /* Frameworks */,
+				A11D1DA20000000000000005 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Magix2LidarTest;
+			productName = Magix2LidarTest;
+			productReference = A11D1DA20000000000000006 /* Magix2LidarTest.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A11D1DA20000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					A11D1DA20000000000000002 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = A11D1DA2000000000000000C /* Build configuration list for PBXProject "Magix2LidarTest" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = fr;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				fr,
+				en,
+				Base,
+			);
+			mainGroup = A11D1DA20000000000000007;
+			productRefGroup = A11D1DA20000000000000009 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A11D1DA20000000000000002 /* Magix2LidarTest */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A11D1DA20000000000000005 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A11D1DA20000000000000220 /* Assets.xcassets in Resources */,
+				A11D1DA20000000000000221 /* Preview Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A11D1DA20000000000000003 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A11D1DA20000000000000201 /* Magix2LidarTestApp.swift in Sources */,
+				A11D1DA20000000000000202 /* ContentView.swift in Sources */,
+				A11D1DA20000000000000203 /* ARCameraView.swift in Sources */,
+				A11D1DA20000000000000204 /* DepthBufferConverter.swift in Sources */,
+				A11D1DA20000000000000205 /* DepthColorizer.swift in Sources */,
+				A11D1DA20000000000000206 /* FeedbackController.swift in Sources */,
+				A11D1DA20000000000000207 /* LidarSessionController.swift in Sources */,
+				A11D1DA20000000000000208 /* StatusBannerView.swift in Sources */,
+				A11D1DA20000000000000209 /* SettingsPanelView.swift in Sources */,
+				A11D1DA20000000000000210 /* SafetyModels.swift in Sources */,
+				A11D1DA20000000000000211 /* DepthFrame.swift in Sources */,
+				A11D1DA20000000000000212 /* DepthZoneAnalyzer.swift in Sources */,
+				A11D1DA20000000000000213 /* SafetyFilter.swift in Sources */,
+				A11D1DA20000000000000214 /* DepthSimulator.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A11D1DA2000000000000000E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A11D1DA2000000000000000F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A11D1DA20000000000000010 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "Magix2LidarTest/Preview Content";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Magix2LidarTest/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Magix2 LiDAR";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Magix2 utilise la caméra et le scanner LiDAR pour afficher une carte de distance et tester le filtre de sécurité. Aucune commande n’est envoyée au fauteuil.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = fr.magix2.lidartest;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A11D1DA20000000000000011 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "Magix2LidarTest/Preview Content";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Magix2LidarTest/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Magix2 LiDAR";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Magix2 utilise la caméra et le scanner LiDAR pour afficher une carte de distance et tester le filtre de sécurité. Aucune commande n’est envoyée au fauteuil.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = fr.magix2.lidartest;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A11D1DA2000000000000000C /* Build configuration list for PBXProject "Magix2LidarTest" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A11D1DA2000000000000000E /* Debug */,
+				A11D1DA2000000000000000F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A11D1DA2000000000000000D /* Build configuration list for PBXNativeTarget "Magix2LidarTest" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A11D1DA20000000000000010 /* Debug */,
+				A11D1DA20000000000000011 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A11D1DA20000000000000001 /* Project object */;
+}
