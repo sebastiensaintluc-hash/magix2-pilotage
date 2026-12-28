@@ -1,0 +1,8 @@
+.pio/
+.vscode/
+*.pyc
+__pycache__/
+.DS_Store
+firmware/rnet-listener/.pio/
+firmware/rnet-listener/compile_commands.json
+firmware/rnet-listener/src/web_page.h
