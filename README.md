@@ -9,4 +9,10 @@ Logiciel libre, ROS 2 Jazzy, NVIDIA Jetson Orin Nano Super 8 Go.
 - Spec proto 1 : [`docs/SPEC-PROTO1.md`](docs/SPEC-PROTO1.md)
 - Travaux par rôle : [`work/`](work/)
 
-Le code ROS arrivera dans ce dépôt (squelette Jazzy).
+## Phase 1A — écoute seule R-Net (en cours)
+
+Firmware ESP32-S3 Listen-Only + interface web iPhone, zéro soudure, zéro émission CAN :
+
+- [`firmware/rnet-listener/`](firmware/rnet-listener/) — projet PlatformIO, UI embarquée, procédure de capture 30 s
+
+Le code ROS du proto miniature reste hors de cette étape.

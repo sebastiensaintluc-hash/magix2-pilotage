@@ -7,6 +7,7 @@ Faits durables. Mettre à jour ici à chaque décision gelée. Pas de secrets, p
 - Cible fauteuil : Magix II, New Live (Alsace), 6 roues motrices (2 pneus + 4 omni), ~132 kg, base 58 cm, Li 24 V.
 - Commande : R-Net PGDT / Curtiss-Wright (pas Dynamic Controls / LiNX). Joystick CJSM2. Power Module indiqué « R-Net 120A ».
 - R-Net : pas d’API conduite publique. Phase 1 = zéro écriture sur le bus fauteuil. Libs open source (open-rnet, can2RNET) = futur driver derrière la même interface que le proto. Magix = listen-only puis write supervisé + e-stop.
+- Phase 1A (pivot pragmatique) : firmware d’écoute seule ESP32-S3 + UI web iPhone, avant toute commande. Carte cible Waveshare ESP32-S3-RS485-CAN (SKU 32154), CAN TX GPIO15 / RX GPIO16, 125 kbit/s, `TWAI_MODE_LISTEN_ONLY`. Code : `firmware/rnet-listener/`.
 - Garantie New Live exclut les modifications produit. Photos plaque / étiquettes : fauteuil au garage, plus tard.
 
 ## Proto

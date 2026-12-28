@@ -13,3 +13,4 @@
 | 2026-08-28 | Proto 1 : pas de marches dans les critères d’acceptation. |
 | 2026-08-28 | Code sur GitHub (ce dépôt), pas Origin. |
 | 2026-08-28 | Mémoire d’équipe aussi dans ce dépôt (`docs/`, `work/`). |
+| 2026-12-28 | Pivot Phase 1A : capture R-Net listen-only sur ESP32-S3 (Waveshare 32154), UI web locale iPhone, zéro soudure, zéro TX. Phase 1B (écriture) et Phase 2 (caméra) ensuite. |

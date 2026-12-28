@@ -1,0 +1,19 @@
+# Magix2 Phase 1A — simulation Wokwi (ESP32-S3 + simulateur R-Net)
+# 1. pio run -e wokwi
+# 2. Ouvrir ce dossier dans VS Code / Cursor avec l'extension Wokwi
+# 3. F1 → "Wokwi: Start Simulator"
+# 4. Interface : http://localhost:8180  (après redirection de port)
+
+[wokwi]
+version = 1
+firmware = '.pio/build/wokwi/firmware.merged.bin'
+elf = '.pio/build/wokwi/firmware.elf'
+rfc2217ServerPort = 4000
+
+[[net.forward]]
+from = "localhost:8180"
+to = "target:80"
+
+[[net.forward]]
+from = "localhost:8181"
+to = "target:81"

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#0b1220">
+  <title>Magix2 — Écoute R-Net</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: #152033;
+      --line: #2a3b55;
+      --text: #eef3fb;
+      --muted: #9aabc4;
+      --ok: #3dd68c;
+      --warn: #f5c542;
+      --bad: #ff6b6b;
+      --accent: #5aa7ff;
+      --safe: #1f8a4c;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100dvh;
+    }
+    body { padding: env(safe-area-inset-top) 12px calc(124px + env(safe-area-inset-bottom)); }
+    header.banner {
+      position: relative;
+      z-index: 5;
+      background: #102016;
+      border: 1px solid #2e6b45;
+      border-radius: 14px;
+      padding: 12px;
+      margin: 10px 0 12px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--safe);
+      color: white;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .meta b { color: var(--text); }
+    h1 { font-size: 20px; margin: 0 0 4px; }
+    .sub { color: var(--muted); font-size: 13px; margin: 0; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .big { font-size: 28px; font-weight: 800; }
+    .wide { grid-column: 1 / -1; }
+    canvas#joy {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      background: #0e1728;
+      border-radius: 50%;
+    }
+    .joy-readout { text-align: center; margin-top: 8px; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    .stream {
+      max-height: 240px;
+      overflow: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    input[type="search"] {
+      width: 100%;
+      font-size: 16px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #0e1728;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .controls {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1.3fr;
+      gap: 8px;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(11, 18, 32, 0.94);
+      border-top: 1px solid var(--line);
+    }
+    button, a.btn {
+      appearance: none;
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: white;
+      background: #2b4c7e;
+      text-align: center;
+      text-decoration: none;
+    }
+    button.pause { background: #8a6a12; }
+    button.clear { background: #7a3030; }
+    a.csv { background: #1f8a4c; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: var(--bad); }
+    .dot.on { background: var(--ok); }
+    @media (min-width: 700px) {
+      canvas#joy { max-width: 320px; }
+    }
+    @media (max-width: 380px) {
+      .grid { grid-template-columns: 1fr; }
+      .controls { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Magix2 · Capture R-Net</h1>
+  <p class="sub">Phase 1A — iPhone / Safari, Wi-Fi local, aucune émission CAN.</p>
+
+  <header class="banner">
+    <span class="badge" id="badge">ÉCOUTE SEULE (TX désactivé)</span>
+    <div class="meta">
+      <span><span class="dot" id="wsdot"></span> <b id="wslabel">hors ligne</b></span>
+      <span>Trames/s : <b id="fps">0</b></span>
+      <span>Bus : <b id="twai">—</b></span>
+      <span>Total : <b id="total">0</b></span>
+      <span>Log : <b id="logn">0</b></span>
+      <span>Capture : <b id="rec">enregistrement</b></span>
+    </div>
+  </header>
+
+  <section class="card wide" style="margin-bottom:10px">
+    <h2>Viseur joystick CJSM2</h2>
+    <canvas id="joy" width="320" height="320"></canvas>
+    <div class="joy-readout">X = <b id="jx">0</b> · Y = <b id="jy">0</b></div>
+  </section>
+
+  <section class="grid">
+    <article class="card"><h2>Profil actif</h2><div class="big" id="profile">—</div></article>
+    <article class="card"><h2>Niveau de vitesse</h2><div class="big" id="speed">—</div></article>
+    <article class="card"><h2>Batterie</h2><div class="big" id="battery">—</div></article>
+    <article class="card"><h2>Dernier bouton</h2><div class="big" id="button" style="font-size:18px">—</div></article>
+  </section>
+
+  <section class="card wide" style="margin-top:10px">
+    <h2>IDs CAN vus</h2>
+    <div style="overflow:auto">
+      <table>
+        <thead><tr><th>ID</th><th>N</th><th>Période</th><th>Dernière payload</th></tr></thead>
+        <tbody id="ids"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card wide" style="margin-top:10px">
+    <h2>Flux brut</h2>
+    <input id="filter" type="search" placeholder="Filtrer ID, type ou hex…" autocomplete="off">
+    <div class="stream" id="stream"></div>
+  </section>
+
+  <div class="controls">
+    <button id="btnStart" type="button">Démarrer</button>
+    <button id="btnPause" class="pause" type="button">Pause</button>
+    <button id="btnClear" class="clear" type="button">Effacer</button>
+    <a class="btn csv" id="btnCsv" href="/api/log.csv">Log CSV</a>
+  </div>
+
+  <script>
+    const state = {
+      joyX: 0, joyY: 0, filter: "", frames: [], demoTimer: null, ws: null,
+      wsIndex: 0, pollTimer: null
+    };
+
+    function $(id) { return document.getElementById(id); }
+
+    function drawJoy(x, y) {
+      const c = $("joy");
+      const ctx = c.getContext("2d");
+      const w = c.width, h = c.height, cx = w / 2, cy = h / 2, r = 140;
+      ctx.clearRect(0, 0, w, h);
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fillStyle = "#0e1728";
+      ctx.fill();
+      ctx.strokeStyle = "#3a5274";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.strokeStyle = "#24344c";
+      ctx.beginPath();
+      ctx.moveTo(cx - r, cy); ctx.lineTo(cx + r, cy);
+      ctx.moveTo(cx, cy - r); ctx.lineTo(cx, cy + r);
+      ctx.stroke();
+      const px = cx + (x / 100) * (r - 16);
+      const py = cy - (y / 100) * (r - 16);
+      ctx.beginPath();
+      ctx.arc(px, py, 14, 0, Math.PI * 2);
+      ctx.fillStyle = "#5aa7ff";
+      ctx.fill();
+      $("jx").textContent = String(x);
+      $("jy").textContent = String(y);
+    }
+
+    function applySnapshot(s) {
+      $("fps").textContent = s.fps ?? 0;
+      $("twai").textContent = s.twai || "—";
+      $("total").textContent = s.total ?? 0;
+      $("logn").textContent = s.log_count ?? 0;
+      $("rec").textContent = s.recording === false ? "pause" : "enregistrement";
+      $("badge").textContent = s.badge || "ÉCOUTE SEULE (TX désactivé)";
+      if (s.joy) {
+        state.joyX = s.joy.x | 0;
+        state.joyY = s.joy.y | 0;
+        drawJoy(state.joyX, state.joyY);
+      }
+      $("profile").textContent = s.profile == null || s.profile < 0 ? "—" : String(s.profile);
+      $("speed").textContent = s.speed == null ? "—" : (s.speed + " %");
+      $("battery").textContent = s.battery == null ? "—" : (s.battery + " %");
+      $("button").textContent = s.button || "—";
+      if (Array.isArray(s.ids)) {
+        $("ids").innerHTML = s.ids.map(function (row) {
+          return "<tr><td>" + row.id + (row.ext ? " <small>XTD</small>" : "") +
+            "</td><td>" + row.n + "</td><td>" + (row.period_ms ? row.period_ms + " ms" : "—") +
+            "</td><td>" + (row.data || "") + "</td></tr>";
+        }).join("");
+      }
+      if (Array.isArray(s.frames)) {
+        const incoming = s.frames.map(function (f) { return f.line; });
+        const known = {};
+        state.frames.forEach(function (f) { known[f.line] = true; });
+        incoming.forEach(function (line) {
+          if (!known[line]) {
+            state.frames.unshift({ line: line });
+            known[line] = true;
+          }
+        });
+        state.frames = state.frames.slice(0, 80);
+        renderStream();
+      }
+    }
+
+    function renderStream() {
+      const q = state.filter.trim().toLowerCase();
+      const rows = state.frames.filter(function (f) {
+        if (!q) return true;
+        return (f.line || "").toLowerCase().indexOf(q) !== -1;
+      });
+      $("stream").textContent = rows.map(function (f) { return f.line; }).join("\n");
+    }
+
+    function setOnline(on) {
+      $("wsdot").classList.toggle("on", on);
+      $("wslabel").textContent = on ? "en direct" : "hors ligne";
+    }
+
+    async function post(path) {
+      try { await fetch(path, { method: "POST" }); } catch (e) {}
+    }
+
+    function wsUrls() {
+      const proto = location.protocol === "https:" ? "wss://" : "ws://";
+      return [
+        proto + location.host + "/ws",
+        proto + location.hostname + ":81/"
+      ];
+    }
+
+    function connectWs() {
+      if (location.search.indexOf("demo=1") !== -1) {
+        startDemo();
+        return;
+      }
+      const urls = wsUrls();
+      const url = urls[state.wsIndex % urls.length];
+      try {
+        state.ws = new WebSocket(url);
+      } catch (e) {
+        pollFallback();
+        return;
+      }
+      state.ws.onopen = function () { setOnline(true); state.wsIndex = 0; };
+      state.ws.onclose = function () {
+        setOnline(false);
+        state.wsIndex += 1;
+        setTimeout(connectWs, 800);
+      };
+      state.ws.onerror = function () { setOnline(false); };
+      state.ws.onmessage = function (ev) {
+        try { applySnapshot(JSON.parse(ev.data)); } catch (e) {}
+      };
+    }
+
+    function pollFallback() {
+      if (state.pollTimer) return;
+      state.pollTimer = setInterval(async function () {
+        try {
+          const r = await fetch("/api/state");
+          applySnapshot(await r.json());
+          setOnline(true);
+        } catch (e) { setOnline(false); }
+      }, 250);
+    }
+
+    function startDemo() {
+      setOnline(true);
+      $("twai").textContent = "démo locale";
+      let t = 0;
+      state.demoTimer = setInterval(function () {
+        t += 0.12;
+        const x = Math.round(Math.sin(t) * 80);
+        const y = Math.round(Math.cos(t * 0.7) * 70);
+        applySnapshot({
+          fps: 100, total: Math.round(t * 100), log_count: Math.round(t * 100),
+          twai: "démo locale", badge: "ÉCOUTE SEULE (TX désactivé)",
+          joy: { x: x, y: y }, profile: 2, speed: 50, battery: 86,
+          button: "Klaxon ON",
+          ids: [
+            { id: "02000100", ext: 1, n: 120, period_ms: 10, data: "00 32" },
+            { id: "1C0C0100", ext: 1, n: 4, period_ms: 1000, data: "56" }
+          ],
+          frames: [{ line: "t=" + Math.round(t * 1000) + " 02000100 joystick X=" + x + " Y=" + y }]
+        });
+      }, 80);
+    }
+
+    $("filter").addEventListener("input", function (e) {
+      state.filter = e.target.value;
+      renderStream();
+    });
+    $("btnStart").addEventListener("click", function () { post("/api/start"); });
+    $("btnPause").addEventListener("click", function () { post("/api/pause"); });
+    $("btnClear").addEventListener("click", function () {
+      state.frames = [];
+      renderStream();
+      post("/api/clear");
+    });
+
+    drawJoy(0, 0);
+    connectWs();
+    setTimeout(function () {
+      if (!state.ws || state.ws.readyState !== 1) pollFallback();
+    }, 1600);
+  </script>
+</body>
+</html>
