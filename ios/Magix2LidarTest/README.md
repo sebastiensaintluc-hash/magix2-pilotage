@@ -98,7 +98,7 @@ Un compte Personal Team expire au bout d’environ 7 jours : il suffit de recomp
 
 L’appli **ne pilote pas** le fauteuil. Le joystick reste la seule commande. Un accompagnateur est recommandé.
 
-1. Fixer l’iPhone en portrait, caméra arrière vers l’avant, hauteur à peu près dossier / accoudoir, sans masquer le LiDAR (pastille noire à côté des caméras).
+1. Fixer l’iPhone, caméra arrière vers l’avant, hauteur à peu près dossier / accoudoir, sans masquer le LiDAR (pastille noire à côté des caméras). Le HUD reste dans les marges en portrait comme en paysage.
 2. Ouvrir **Magix2 LiDAR**. Vérifier le bandeau : `LIBRE` (vert), `RALENTIR` (orange) ou `STOP` (rouge), distances en cm, facteur de vitesse.
 3. À l’arrêt, approcher une main ou un carton : le centre doit passer orange puis rouge vers 80 cm.
 4. Masquer / afficher la carte, changer l’opacité, couper le son si besoin.

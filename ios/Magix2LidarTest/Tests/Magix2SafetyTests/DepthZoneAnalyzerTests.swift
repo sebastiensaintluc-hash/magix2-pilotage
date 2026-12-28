@@ -134,6 +134,24 @@ final class DepthZoneAnalyzerTests: XCTestCase {
         XCTAssertTrue(rotated.isValid)
     }
 
+    func testCounterClockwiseAndHalfTurnRotationsPreserveSamples() {
+        var depths = [Float](repeating: 1.0, count: 6)
+        depths[0] = 0.42
+        let frame = DepthFrame(width: 3, height: 2, depths: depths, confidence: [2, 2, 2, 2, 2, 2])
+
+        let counterClockwise = frame.rotatedCounterClockwise90()
+        XCTAssertEqual(counterClockwise.width, 2)
+        XCTAssertEqual(counterClockwise.height, 3)
+        XCTAssertEqual(counterClockwise.depth(x: 0, y: 2), 0.42, accuracy: 0.0001)
+        XCTAssertTrue(counterClockwise.isValid)
+
+        let halfTurn = frame.rotated180()
+        XCTAssertEqual(halfTurn.width, 3)
+        XCTAssertEqual(halfTurn.height, 2)
+        XCTAssertEqual(halfTurn.depth(x: 2, y: 1), 0.42, accuracy: 0.0001)
+        XCTAssertTrue(halfTurn.isValid)
+    }
+
     private func paintCorridor(_ depths: inout [Float], corridor: Int, depth: Float) {
         let third = width / 3
         let xStart = corridor * third

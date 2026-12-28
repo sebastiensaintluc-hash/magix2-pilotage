@@ -18,6 +18,7 @@ final class LidarSessionController: NSObject, ObservableObject {
     private let analyzer = DepthZoneAnalyzer()
     private let filter = SafetyFilter()
     private let simulator = DepthSimulator()
+    private var interfaceOrientation: UIInterfaceOrientation = .portrait
     private let feedback = FeedbackController()
     private var analyzerSettings = SafetySettings.default
     private var simulationTimer: Timer?
@@ -33,6 +34,7 @@ final class LidarSessionController: NSObject, ObservableObject {
     }
 
     func start() {
+        refreshInterfaceOrientation()
         persistSettings()
         #if targetEnvironment(simulator)
         lidarAvailable = false
@@ -69,6 +71,25 @@ final class LidarSessionController: NSObject, ObservableObject {
 
     func toggleOverlay() {
         showOverlay.toggle()
+    }
+
+    func refreshInterfaceOrientation() {
+        let orientation = UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .first(where: { $0.activationState == .foregroundActive })?
+            .interfaceOrientation
+            ?? UIApplication.shared.connectedScenes
+                .compactMap { $0 as? UIWindowScene }
+                .first?
+                .interfaceOrientation
+            ?? .portrait
+        updateOrientation(orientation)
+    }
+
+    func updateOrientation(_ orientation: UIInterfaceOrientation) {
+        guard orientation != .unknown, orientation != interfaceOrientation else { return }
+        interfaceOrientation = orientation
+        filter.reset()
     }
 
     func updateSettings(_ newValue: SafetySettings) {
@@ -112,7 +133,16 @@ final class LidarSessionController: NSObject, ObservableObject {
 
     private func tickSimulation() {
         let time = Date().timeIntervalSince(simulationStart)
-        process(frame: simulator.frame(at: time))
+        process(frame: simulationFrame(at: time))
+    }
+
+    private func simulationFrame(at time: TimeInterval) -> DepthFrame {
+        var generator = simulator
+        if interfaceOrientation.isLandscape {
+            generator.width = 256
+            generator.height = 192
+        }
+        return generator.frame(at: time)
     }
 
     private func process(frame: DepthFrame) {
@@ -159,11 +189,15 @@ final class LidarSessionController: NSObject, ObservableObject {
 extension LidarSessionController: ARSessionDelegate {
     nonisolated func session(_ session: ARSession, didUpdate frame: ARFrame) {
         let depthData = frame.smoothedSceneDepth ?? frame.sceneDepth
-        guard let depthData, let depthFrame = DepthBufferConverter.makeFrame(from: depthData) else { return }
+        guard let depthData else { return }
 
         Task { @MainActor in
             let now = Date()
             guard now.timeIntervalSince(self.lastProcess) >= 1.0 / 20.0 else { return }
+            guard let depthFrame = DepthBufferConverter.makeFrame(
+                from: depthData,
+                orientation: self.interfaceOrientation
+            ) else { return }
             self.lastProcess = now
             self.process(frame: depthFrame)
         }

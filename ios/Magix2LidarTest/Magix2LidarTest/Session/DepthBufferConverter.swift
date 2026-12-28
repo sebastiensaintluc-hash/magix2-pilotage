@@ -1,9 +1,10 @@
 import ARKit
 import CoreVideo
 import Foundation
+import UIKit
 
 enum DepthBufferConverter {
-    static func makeFrame(from depthData: ARDepthData) -> DepthFrame? {
+    static func makeFrame(from depthData: ARDepthData, orientation: UIInterfaceOrientation) -> DepthFrame? {
         let depthMap = depthData.depthMap
         guard let depths = copyFloat32(depthMap) else { return nil }
         let confidence = depthData.confidenceMap.flatMap { copyUInt8($0) }
@@ -14,8 +15,23 @@ enum DepthBufferConverter {
             confidence: confidence
         )
         guard frame.isValid else { return nil }
-        // Le buffer ARKit arrive en paysage ; l’UI et les couloirs sont en portrait.
-        return frame.rotatedClockwise90()
+        // Le buffer ARKit arrive toujours en paysage capteur ; on l’aligne sur l’écran.
+        return oriented(frame, for: orientation)
+    }
+
+    static func oriented(_ frame: DepthFrame, for orientation: UIInterfaceOrientation) -> DepthFrame {
+        switch orientation {
+        case .portrait:
+            return frame.rotatedClockwise90()
+        case .portraitUpsideDown:
+            return frame.rotatedCounterClockwise90()
+        case .landscapeLeft:
+            return frame.rotated180()
+        case .landscapeRight:
+            return frame
+        default:
+            return frame.rotatedClockwise90()
+        }
     }
 
     private static func copyFloat32(_ buffer: CVPixelBuffer) -> [Float]? {

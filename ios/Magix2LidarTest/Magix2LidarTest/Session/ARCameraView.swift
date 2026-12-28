@@ -11,6 +11,8 @@ struct ARCameraView: UIViewRepresentable {
         view.automaticallyUpdatesLighting = false
         view.scene = SCNScene()
         view.isUserInteractionEnabled = false
+        view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        view.contentMode = .scaleAspectFill
         return view
     }
 
@@ -18,5 +20,9 @@ struct ARCameraView: UIViewRepresentable {
         if uiView.session !== session {
             uiView.session = session
         }
+    }
+
+    func sizeThatFits(_ proposal: ProposedViewSize, uiView: ARSCNView, context: Context) -> CGSize? {
+        proposal.replacingUnspecifiedDimensions()
     }
 }
