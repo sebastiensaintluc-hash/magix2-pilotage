@@ -72,7 +72,7 @@
 				A11D1DA20000000000000101 /* Magix2LidarTestApp.swift */,
 				A11D1DA20000000000000102 /* ContentView.swift */,
 				A11D1DA2000000000000000B /* Session */,
-				A11D1DA2000000000000000C /* Views */,
+				A11D1DA20000000000000012 /* Views */,
 				A11D1DA20000000000000120 /* Assets.xcassets */,
 				A11D1DA20000000000000121 /* Preview Assets.xcassets */,
 				A11D1DA20000000000000130 /* Info.plist */,
@@ -92,7 +92,7 @@
 			path = Session;
 			sourceTree = "<group>";
 		};
-		A11D1DA2000000000000000C /* Views */ = {
+		A11D1DA20000000000000012 /* Views */ = {
 			isa = PBXGroup;
 			children = (
 				A11D1DA20000000000000108 /* StatusBannerView.swift */,
