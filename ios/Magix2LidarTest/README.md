@@ -48,6 +48,12 @@ cd ios/Magix2LidarTest
 swift test
 ```
 
+Vérifier l’intégrité du projet Xcode (IDs uniques, types des références) :
+
+```bash
+python3 scripts/validate_pbxproj.py
+```
+
 ---
 
 ## Compiler sur l’iPhone 17 Pro Max (USB-C)
