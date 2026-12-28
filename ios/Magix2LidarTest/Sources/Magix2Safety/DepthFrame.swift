@@ -53,6 +53,50 @@ public struct DepthFrame: Equatable, Sendable {
         return DepthFrame(width: newWidth, height: newHeight, depths: newDepths, confidence: newConfidence)
     }
 
+    /// Rotation 90° antihoraire : capteur paysage → portrait tête en bas.
+    public func rotatedCounterClockwise90() -> DepthFrame {
+        let newWidth = height
+        let newHeight = width
+        var newDepths = [Float](repeating: .nan, count: newWidth * newHeight)
+        var newConfidence: [UInt8]? = confidence == nil ? nil : [UInt8](repeating: 0, count: newWidth * newHeight)
+
+        for y in 0..<height {
+            for x in 0..<width {
+                let nx = y
+                let ny = width - 1 - x
+                let src = y * width + x
+                let dst = ny * newWidth + nx
+                newDepths[dst] = depths[src]
+                if let confidence {
+                    newConfidence?[dst] = confidence[src]
+                }
+            }
+        }
+
+        return DepthFrame(width: newWidth, height: newHeight, depths: newDepths, confidence: newConfidence)
+    }
+
+    /// Rotation 180° : capteur paysage → paysage inversé.
+    public func rotated180() -> DepthFrame {
+        var newDepths = [Float](repeating: .nan, count: width * height)
+        var newConfidence: [UInt8]? = confidence == nil ? nil : [UInt8](repeating: 0, count: width * height)
+
+        for y in 0..<height {
+            for x in 0..<width {
+                let nx = width - 1 - x
+                let ny = height - 1 - y
+                let src = y * width + x
+                let dst = ny * width + nx
+                newDepths[dst] = depths[src]
+                if let confidence {
+                    newConfidence?[dst] = confidence[src]
+                }
+            }
+        }
+
+        return DepthFrame(width: width, height: height, depths: newDepths, confidence: newConfidence)
+    }
+
     /// Construit une carte uniforme, utile pour les tests et la simulation.
     public static func filled(
         width: Int,
