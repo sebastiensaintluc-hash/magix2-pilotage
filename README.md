@@ -8,6 +8,7 @@ Logiciel libre, ROS 2 Jazzy, NVIDIA Jetson Orin Nano Super 8 Go.
 - Décisions : [`docs/DECISIONS.md`](docs/DECISIONS.md)
 - Spec proto 1 : [`docs/SPEC-PROTO1.md`](docs/SPEC-PROTO1.md)
 - Travaux par rôle : [`work/`](work/)
+- Appli iOS de test caméra + LiDAR (hors fauteuil) : [`ios/Magix2LidarTest/`](ios/Magix2LidarTest/)
 
 ## Phase 1A — écoute seule R-Net (en cours)
 
