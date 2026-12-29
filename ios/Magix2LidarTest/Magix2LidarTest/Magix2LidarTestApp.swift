@@ -4,7 +4,7 @@ import SwiftUI
 struct Magix2LidarTestApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootView()
         }
     }
 }

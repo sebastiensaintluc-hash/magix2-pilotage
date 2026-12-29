@@ -24,6 +24,10 @@
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>Magix2 utilise la caméra et le scanner LiDAR pour afficher une carte de distance et tester le filtre de sécurité. Aucune commande n’est envoyée au fauteuil.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Magix2 utilise le micro uniquement pour les commandes vocales locales, par exemple « va à la cuisine ». Aucun son n’est envoyé sur Internet.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Magix2 reconnaît des commandes vocales courtes sur l’appareil, sans service en ligne.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
