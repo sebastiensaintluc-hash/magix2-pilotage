@@ -3,6 +3,15 @@
 *.pyc
 __pycache__/
 .DS_Store
+
+# Cartes, sessions et enregistrements iPhone : jamais dans le dépôt public
+*.worldmap
+*.usdz
+*.magixmap
+*.mcap
+ios/Magix2LidarTest/Magix2Cartes/
+**/Magix2Cartes/
+**/session-*/
 firmware/rnet-listener/.pio/
 firmware/rnet-listener/compile_commands.json
 firmware/rnet-listener/src/web_page.h

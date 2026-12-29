@@ -24,7 +24,12 @@ struct ContentView: View {
         .onAppear { controller.start() }
         .onDisappear { controller.stop() }
         .sheet(isPresented: $showSettings) {
-            SettingsPanelView(settings: settingsBinding)
+            SettingsPanelView(
+                settings: settingsBinding,
+                profileKind: .constant(.magixII),
+                showCameraLabels: .constant(true),
+                showGodLabels: .constant(true)
+            )
         }
         .statusBarHidden(true)
     }

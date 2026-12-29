@@ -482,15 +482,15 @@ class Validator:
             p.resolve()
             for p in (self.project_dir / "Magix2LidarTest").rglob("*.swift")
         }
-        safety_swift = {
+        module_swift = {
             p.resolve()
-            for p in (self.project_dir / "Sources" / "Magix2Safety").rglob("*.swift")
+            for p in (self.project_dir / "Sources").rglob("*.swift")
         }
-        missing_refs = sorted((app_swift | safety_swift) - referenced_swift)
+        missing_refs = sorted((app_swift | module_swift) - referenced_swift)
         for path in missing_refs:
             self.error(f"fichier Swift présent sur disque mais absent du projet: {path}")
 
-        extra_refs = sorted(referenced_swift - (app_swift | safety_swift))
+        extra_refs = sorted(referenced_swift - (app_swift | module_swift))
         for path in extra_refs:
             if not path.exists():
                 self.error(f"référence Swift sans fichier: {path}")

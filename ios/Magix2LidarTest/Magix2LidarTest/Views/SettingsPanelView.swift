@@ -1,12 +1,34 @@
+#if canImport(Magix2Perception)
+import Magix2Perception
+#endif
 import SwiftUI
 
 struct SettingsPanelView: View {
     @Binding var settings: SafetySettings
+    @Binding var profileKind: WheelchairKind
+    @Binding var showCameraLabels: Bool
+    @Binding var showGodLabels: Bool
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
             Form {
+                Section("Fauteuil") {
+                    Picker("Profil", selection: $profileKind) {
+                        ForEach(WheelchairKind.allCases) { kind in
+                            Text(kind.displayName).tag(kind)
+                        }
+                    }
+                    Text("Chaque profil a sa propre calibration. L’appli n’envoie aucune commande au fauteuil.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+
+                Section("Étiquettes") {
+                    Toggle("Sur la caméra", isOn: $showCameraLabels)
+                    Toggle("Sur la vue de dessus", isOn: $showGodLabels)
+                }
+
                 Section("Seuils de sécurité") {
                     stepperMeters(
                         title: "STOP",

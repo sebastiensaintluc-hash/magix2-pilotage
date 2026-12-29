@@ -16,3 +16,10 @@ Package.resolved
 
 # macOS
 .DS_Store
+
+# Données locales de cartes et de sessions
+*.worldmap
+*.usdz
+*.magixmap
+*.mcap
+Magix2Cartes/
