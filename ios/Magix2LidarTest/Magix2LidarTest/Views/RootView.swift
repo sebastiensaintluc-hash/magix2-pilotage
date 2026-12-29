@@ -82,6 +82,7 @@ struct DriveView: View {
     @ObservedObject var controller: NavigationController
     @State private var showSettings = false
     @State private var showPlaces = false
+    @State private var showSession = false
 
     var body: some View {
         GeometryReader { geo in
@@ -113,6 +114,11 @@ struct DriveView: View {
                             .lineLimit(2)
                             .minimumScaleFactor(0.75)
                     }
+                    if !controller.saveError.isEmpty {
+                        Text(controller.saveError)
+                            .font(.footnote.weight(.bold))
+                            .foregroundStyle(.yellow)
+                    }
                     controls(compact: landscape)
                 }
                 .padding(.horizontal, 10)
@@ -134,6 +140,9 @@ struct DriveView: View {
         .sheet(isPresented: $showPlaces) {
             PlaceListView(controller: controller)
         }
+        .sheet(isPresented: $showSession) {
+            SessionSheet(controller: controller)
+        }
         .onAppear { controller.prepareDemoPathIfNeeded() }
     }
 
@@ -144,7 +153,11 @@ struct DriveView: View {
         } else if controller.isSimulation {
             LinearGradient(colors: [Color(red: 0.08, green: 0.10, blue: 0.14), Color(red: 0.16, green: 0.18, blue: 0.22)], startPoint: .top, endPoint: .bottom)
         } else {
-            ARCameraView(session: controller.session)
+            ARCameraView(
+                session: controller.session,
+                path: controller.plannedPath?.points ?? [],
+                floorY: controller.snapshot?.floorY ?? 0
+            )
         }
     }
 
@@ -182,16 +195,19 @@ struct DriveView: View {
                 Color.black.opacity(0.2)
             }
             if controller.showCameraLabels {
-                VStack(alignment: .leading, spacing: 4) {
+                GeometryReader { geo in
                     ForEach(controller.snapshot?.objects.filter { $0.missedFrames == 0 } ?? []) { object in
                         Text(object.label)
                             .font(.caption.bold())
                             .padding(6)
-                            .background(.black.opacity(0.6))
+                            .background(.black.opacity(0.65))
                             .clipShape(Capsule())
+                            .position(
+                                x: CGFloat(object.box.midX) * geo.size.width,
+                                y: CGFloat(object.box.midY) * geo.size.height
+                            )
                     }
                 }
-                .padding(8)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -252,7 +268,8 @@ struct DriveView: View {
                 hudButton("Cartes", "map", compact: compact) { controller.openMaps() }
                 hudButton(controller.isSimulation ? "LiDAR" : "Simulation", "cube", compact: compact) { controller.toggleSimulation() }
                     .disabled(!controller.lidarAvailable && controller.isSimulation)
-                hudButton("Sauver", "square.and.arrow.down", compact: compact) { controller.saveSnapshot(kind: controller.screen == .mapping ? .full3D : .snapshot2D) }
+                hudButton(controller.showOverlay ? "Carte" : "Sans carte", "eye", compact: compact) { controller.toggleOverlay() }
+                hudButton("Session", "square.and.arrow.up", compact: compact) { showSession = true }
                 hudButton("Accueil", "house", compact: compact) { controller.openHome() }
             }
             if controller.screen == .mapping {
@@ -273,22 +290,42 @@ struct DriveView: View {
 struct PlaceListView: View {
     @ObservedObject var controller: NavigationController
     @Environment(\.dismiss) private var dismiss
+    @State private var customName = ""
 
     var body: some View {
         NavigationStack {
             List {
                 ForEach(controller.places) { place in
-                    Button(place.name.capitalized) {
-                        controller.plan(to: place.point)
-                        dismiss()
+                    HStack {
+                        Button(place.name.capitalized) {
+                            controller.plan(to: place.point)
+                            dismiss()
+                        }
+                        .font(.title2.bold())
+                        Spacer()
+                        Button("Supprimer", role: .destructive) {
+                            controller.removePlace(place)
+                        }
                     }
-                    .font(.title2.bold())
                     .frame(minHeight: 60)
                 }
-                Button("Ici c’est la cuisine") {
-                    controller.addPlace(named: "cuisine")
+                Section("Nommer ce lieu") {
+                    ForEach(["cuisine", "salon", "bureau", "fenêtre", "porte"], id: \.self) { name in
+                        Button("Ici c’est \(name)") {
+                            controller.addPlace(named: name)
+                        }
+                        .frame(minHeight: 52)
+                    }
+                    TextField("Autre nom", text: $customName)
+                        .textInputAutocapitalization(.never)
+                    Button("Enregistrer ce nom") {
+                        let name = customName.trimmingCharacters(in: .whitespacesAndNewlines)
+                        guard !name.isEmpty else { return }
+                        controller.addPlace(named: name)
+                        customName = ""
+                    }
+                    .frame(minHeight: 52)
                 }
-                .frame(minHeight: 60)
             }
             .navigationTitle("Destination")
             .toolbar { Button("Fermer") { dismiss() } }
@@ -356,7 +393,6 @@ struct MapViewerScreen: View {
                     .frame(maxWidth: .infinity)
                     .background(Color.orange.opacity(0.9))
                 if controller.viewer3D, let mesh = controller.openedMap?.mesh {
-                    #if targetEnvironment(simulator)
                     MapViewer3DCanvas(
                         mesh: mesh,
                         hideCeiling: controller.hideCeiling,
@@ -365,17 +401,6 @@ struct MapViewerScreen: View {
                         pitch: controller.viewerPitch,
                         distance: controller.viewerDistance
                     )
-                    #else
-                    MapViewer3D(
-                        mesh: mesh,
-                        hideCeiling: controller.hideCeiling,
-                        sliceHeight: controller.sliceHeight,
-                        yaw: controller.viewerYaw,
-                        pitch: controller.viewerPitch,
-                        distance: controller.viewerDistance,
-                        center: SIMD3(3.6, 1.0, 2.7)
-                    )
-                    #endif
                 } else if let map = controller.openedMap {
                     GodViewCanvas(
                         grid: map.grid,
@@ -457,6 +482,39 @@ struct MapViewerScreen: View {
                 hudButton("Conduire", "steeringwheel", compact: compact) { controller.openDrive() }
                 hudButton("Retour", "chevron.backward", compact: compact) { controller.screen = .maps }
             }
+        }
+    }
+}
+
+struct SessionSheet: View {
+    @ObservedObject var controller: NavigationController
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 16) {
+                Text(controller.recording ? "Enregistrement en cours." : "Aucune commande n’est envoyée au fauteuil.")
+                bigButton(controller.showOverlay ? "Masquer la carte" : "Afficher la carte", systemImage: "eye") {
+                    controller.toggleOverlay()
+                }
+                bigButton(controller.recording ? "Arrêter l’enregistrement" : "Enregistrer la session", systemImage: "record.circle") {
+                    controller.toggleRecording()
+                }
+                bigButton("Sauver la carte", systemImage: "square.and.arrow.down") {
+                    controller.saveSnapshot(kind: controller.screen == .mapping ? .full3D : .snapshot2D)
+                }
+                if let url = controller.exportURL {
+                    ShareLink(item: url) {
+                        Label("Exporter l’enregistrement", systemImage: "square.and.arrow.up")
+                            .font(.title2.bold())
+                            .frame(maxWidth: .infinity, minHeight: 60)
+                    }
+                }
+                Spacer()
+            }
+            .padding()
+            .navigationTitle("Session")
+            .toolbar { Button("Fermer") { dismiss() } }
         }
     }
 }

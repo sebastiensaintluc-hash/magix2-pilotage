@@ -24,13 +24,12 @@ public struct DepthProjector: Sendable {
         sampleStride: Int = 2,
         minConfidence: UInt8 = 1,
         occlusion: OcclusionMask? = nil,
-        maxRangeMeters: Float = 5.0
+        maxRangeMeters: Float = 5.0,
+        orientation: CaptureOrientation = .aligned
     ) -> [ProjectedSample] {
         guard frame.isValid else { return [] }
         let stride = max(sampleStride, 1)
-        let scaled = intrinsics.width == frame.width && intrinsics.height == frame.height
-            ? intrinsics
-            : intrinsics.scaled(toWidth: frame.width, height: frame.height)
+        let scaled = intrinsics
         var samples: [ProjectedSample] = []
         samples.reserveCapacity((frame.width / stride) * (frame.height / stride))
 
@@ -48,10 +47,12 @@ public struct DepthProjector: Sendable {
                 let confidence = frame.confidenceValue(x: x, y: y) ?? 2
                 guard confidence >= minConfidence else { continue }
 
-                let camera = SIMD3<Float>(
-                    (Float(x) - scaled.cx) * depth / scaled.fx,
-                    -(Float(y) - scaled.cy) * depth / scaled.fy,
-                    -depth
+                let camera = CameraGeometry.unprojectOriented(
+                    x: Float(x),
+                    y: Float(y),
+                    depth: depth,
+                    sensorIntrinsics: scaled,
+                    orientation: orientation
                 )
                 let world = pose.transformPoint(camera)
                 samples.append(

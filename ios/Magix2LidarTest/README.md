@@ -107,10 +107,24 @@ Les cartes et sessions restent dans le dossier de l’appli, hors iCloud, hors d
 | `Models/YOLOXNano.mlpackage` | Détecteur Apache 2.0 |
 | `scripts/ros2/` | Convertisseur MCAP |
 
+## Chemin réel sur iPhone
+
+Sur l’iPhone, la simulation ne démarre que si vous touchez **Simulation**. Un échec ARKit affiche STOP et ne bascule pas en appartement synthétique. La carte démo n’est créée que sur le Simulateur.
+
+Le maillage classé ARKit est lu et enregistré avec la carte. La carte de localisation `ARWorldMap` est archivée à l’enregistrement 3D, puis rechargée au lancement. Si la position n’est pas retrouvée en 20 s, l’appli passe en mode sans carte.
+
+La profondeur est tournée pour l’écran, mais la projection utilise les intrinsèques et les axes du capteur. La pose du fauteuil applique la calibration du support.
+
+Le détecteur tourne hors du thread principal, avec letterbox 416 et orientation de l’image. `personSegmentationWithDepth` n’est pas activé : les personnes viennent de Vision, pour ne pas risquer la session LiDAR + maillage.
+
+Le chemin est dessiné au sol dans la vue caméra ARKit, et sur la vue de dessus. Le recalcul tient compte de l’emprise gonflée et n’est pas relancé plus souvent que toutes les 0,6 s.
+
+**Session** permet de masquer la carte LiDAR, d’enregistrer un trajet et de l’exporter par la feuille de partage. Les lieux se nomment par un choix ou un nom libre.
+
 ## Écarts à la spec
 
-- YOLOX-**Nano** plutôt que YOLOX-S/L : 1,9 Mo, Apache 2.0 vérifiée, détecte les classes COCO utiles (personne, chaise, canapé, table, plante, sac, valise, animal). Les portes viennent surtout du maillage classé.
-- RoomPlan n’est pas branché (optionnel, hors périmètre demandé).
-- `ARWorldMap` est prévue dans le format ; en simulateur la relocalisation est simulée.
-- Le convertisseur MCAP sérialise les messages ROS 2 ; `ros2 bag play` reste à confirmer sur un Mac où Jazzy est installé.
-- La vue caméra reste `ARSCNView` ; le visualiseur 3D utilise RealityKit `ARView` en mode `.nonAR` sur iPhone. Sur le Simulateur Xcode, RealityKit peut faire tomber l’hôte Metal : la même maille, la coupe et le masquage du plafond sont alors dessinés par une vue 3D SwiftUI.
+- YOLOX-**Nano** plutôt que YOLOX-S/L : 1,9 Mo, Apache 2.0 vérifiée. Sur Mac, le modèle chargé produit une détection sur une photo réelle (classe bus, score 0,90). Les classes retenues dans l’appli restent les classes d’intérieur.
+- RoomPlan n’est pas branché.
+- Le visualiseur 3D affiché, sur simulateur comme sur iPhone, est le rendu SwiftUI vérifié. RealityKit reste dans le projet, mais son rendu iPhone n’a pas pu être observé ici.
+- `ros2 bag play` reste à confirmer sur un Mac où Jazzy est installé.
+- La cadence 20 Hz, la relocalisation réelle et le maillage d’un appartement entier restent à mesurer sur l’iPhone 17 Pro Max. Le traitement lourd n’est plus entièrement sur le thread principal, mais la charge d’un vrai logement n’a pas été relevée ici.

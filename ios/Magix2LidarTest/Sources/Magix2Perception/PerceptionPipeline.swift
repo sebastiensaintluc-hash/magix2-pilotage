@@ -55,7 +55,8 @@ public final class PerceptionPipeline: @unchecked Sendable {
         tracking: TrackingQuality,
         detections: [RawDetection],
         mesh: ClassifiedMesh?,
-        time: Float
+        time: Float,
+        orientation: CaptureOrientation = .aligned
     ) -> PerceptionSnapshot {
         if let mesh { self.mesh = mesh }
         var status = tracking.frenchLabel
@@ -67,7 +68,8 @@ public final class PerceptionPipeline: @unchecked Sendable {
             intrinsics: intrinsics,
             sampleStride: 3,
             minConfidence: 1,
-            occlusion: profile.calibration.occlusionMask
+            occlusion: profile.calibration.occlusionMask,
+            orientation: orientation
         )
         let floorY = FloorEstimator(maxUsefulHeight: profile.usefulHeightMeters)
             .estimateHeight(points: samples.map(\.world))
@@ -99,10 +101,12 @@ public final class PerceptionPipeline: @unchecked Sendable {
             if let median {
                 let u = detection.box.midX * Float(frame.width)
                 let v = detection.box.midY * Float(frame.height)
-                let camera = SIMD3<Float>(
-                    (u - intrinsics.cx) * median / max(intrinsics.fx, 1),
-                    -(v - intrinsics.cy) * median / max(intrinsics.fy, 1),
-                    -median
+                let camera = CameraGeometry.unprojectOriented(
+                    x: u,
+                    y: v,
+                    depth: median,
+                    sensorIntrinsics: intrinsics,
+                    orientation: orientation
                 )
                 let world = cameraPose.transformPoint(camera)
                 grounds.append(GroundPoint(world))
