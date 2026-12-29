@@ -178,25 +178,27 @@ struct DriveView: View {
     }
 
     private var cameraPane: some View {
-        ZStack(alignment: .topLeading) {
-            if controller.isSimulation {
-                LinearGradient(colors: [Color(red: 0.08, green: 0.10, blue: 0.14), Color(red: 0.16, green: 0.18, blue: 0.22)], startPoint: .top, endPoint: .bottom)
-            } else {
-                ARCameraView(
-                    session: controller.session,
-                    path: controller.plannedPath?.points ?? [],
-                    floorY: controller.snapshot?.floorY ?? 0
-                )
-            }
-            if controller.showOverlay, let image = controller.overlayImage {
-                Image(uiImage: image)
-                    .resizable()
-                    .interpolation(.none)
-                    .scaledToFill()
-                    .opacity(controller.settings.overlayOpacity)
-            }
-            if controller.showCameraLabels {
-                GeometryReader { geo in
+        GeometryReader { geo in
+            ZStack(alignment: .topLeading) {
+                if controller.isSimulation {
+                    LinearGradient(colors: [Color(red: 0.08, green: 0.10, blue: 0.14), Color(red: 0.16, green: 0.18, blue: 0.22)], startPoint: .top, endPoint: .bottom)
+                } else {
+                    ARCameraView(
+                        session: controller.session,
+                        path: controller.plannedPath?.points ?? [],
+                        floorY: controller.snapshot?.floorY ?? 0
+                    )
+                }
+                if controller.showOverlay, let image = controller.overlayImage {
+                    Image(uiImage: image)
+                        .resizable()
+                        .interpolation(.none)
+                        .scaledToFill()
+                        .frame(width: geo.size.width, height: geo.size.height)
+                        .clipped()
+                        .opacity(controller.settings.overlayOpacity)
+                }
+                if controller.showCameraLabels {
                     let imageSize = controller.overlayImage?.size ?? CGSize(width: 3, height: 4)
                     ForEach(controller.snapshot?.objects.filter { $0.missedFrames == 0 } ?? []) { object in
                         Text(object.label)
@@ -213,9 +215,10 @@ struct DriveView: View {
                     }
                 }
             }
+            .frame(width: geo.size.width, height: geo.size.height)
+            .clipped()
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .clipped()
         .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 
