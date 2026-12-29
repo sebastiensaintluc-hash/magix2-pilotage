@@ -37,7 +37,7 @@ struct RootView: View {
             }
         }
         .onDisappear { controller.stop() }
-        .statusBarHidden(true)
+        .persistentSystemOverlays(.hidden)
     }
 
     private func requestLandscape() {
@@ -157,21 +157,41 @@ struct DriveView: View {
 
     @ViewBuilder
     private func content(landscape: Bool) -> some View {
-        switch controller.viewMode {
-        case .camera:
-            cameraPane
-        case .god:
-            godPane
-        case .split:
+        let showCamera = controller.viewMode != .god
+        // « Sans carte » masque aussi la vue de dessus, pas seulement la carte de profondeur.
+        let showGod = controller.viewMode != .camera && controller.showOverlay
+        let splitPortrait = controller.viewMode == .split && !landscape && showGod
+        Group {
             if landscape {
                 HStack(spacing: 8) {
                     cameraPane
-                    godPane
+                        .frame(maxWidth: showCamera ? .infinity : 0)
+                        .opacity(showCamera ? 1 : 0)
+                        .allowsHitTesting(showCamera)
+                        .accessibilityHidden(!showCamera)
+                    if showGod {
+                        godPane
+                    } else if controller.viewMode == .god {
+                        Text("Carte masquée")
+                            .font(.headline)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    }
                 }
             } else {
                 VStack(spacing: 8) {
-                    cameraPane.frame(maxHeight: 180)
-                    godPane
+                    // Garder ARSCNView dans la hiérarchie : le recréer au bouton Vue fait planter la session ARKit.
+                    cameraPane
+                        .frame(maxHeight: splitPortrait ? 180 : (showCamera ? .infinity : 0))
+                        .opacity(showCamera ? 1 : 0)
+                        .allowsHitTesting(showCamera)
+                        .accessibilityHidden(!showCamera)
+                    if showGod {
+                        godPane
+                    } else if controller.viewMode == .god {
+                        Text("Carte masquée")
+                            .font(.headline)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    }
                 }
             }
         }
