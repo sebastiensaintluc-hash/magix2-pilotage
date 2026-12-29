@@ -31,7 +31,7 @@ struct ContentView: View {
                 showGodLabels: .constant(true)
             )
         }
-        .statusBarHidden(true)
+        .persistentSystemOverlays(.hidden)
     }
 
     /// Caméra + carte LiDAR ancrées à la taille de l’écran : le fond ne peut

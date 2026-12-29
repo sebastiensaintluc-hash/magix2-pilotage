@@ -28,6 +28,12 @@ struct ARCameraView: UIViewRepresentable {
         context.coordinator.draw(path: path, floorY: floorY, in: uiView.scene)
     }
 
+    static func dismantleUIView(_ uiView: ARSCNView, coordinator: Coordinator) {
+        // La session appartient au contrôleur. La mettre en pause ici couperait le LiDAR
+        // dès que SwiftUI retire la vue, y compris pendant un simple changement d’écran.
+        uiView.scene.rootNode.childNodes.forEach { $0.removeFromParentNode() }
+    }
+
     func makeCoordinator() -> Coordinator { Coordinator() }
 
     final class Coordinator {
