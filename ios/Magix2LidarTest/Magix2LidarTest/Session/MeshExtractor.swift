@@ -6,10 +6,8 @@ import Magix2Perception
 import simd
 
 enum MeshExtractor {
-    static func classifiedMesh(from anchors: [ARMeshAnchor], maxTriangles: Int = 12_000) -> ClassifiedMesh {
+    static func classifiedMesh(from anchors: [ARMeshAnchor], maxTriangles: Int = 80_000) -> ClassifiedMesh {
         var mesh = ClassifiedMesh()
-        let totalFaces = anchors.reduce(0) { $0 + $1.geometry.faces.count }
-        let stride = max(1, Int(ceil(Double(totalFaces) / Double(maxTriangles))))
 
         for anchor in anchors {
             let geometry = anchor.geometry
@@ -20,26 +18,23 @@ enum MeshExtractor {
             let vertexCount = vertices.count
             guard vertexCount > 0, faces.count > 0 else { continue }
 
-            var local: [SIMD3<Float>] = []
-            local.reserveCapacity(vertexCount)
+            let base = UInt32(mesh.vertices.count)
             let vertexPointer = vertices.buffer.contents().advanced(by: vertices.offset)
             for index in 0..<vertexCount {
                 let pointer = vertexPointer.advanced(by: index * vertices.stride).assumingMemoryBound(to: SIMD3<Float>.self)
                 let world = transform * SIMD4<Float>(pointer.pointee.x, pointer.pointee.y, pointer.pointee.z, 1)
-                local.append(SIMD3(world.x, world.y, world.z))
+                mesh.vertices.append(SIMD3(world.x, world.y, world.z))
             }
 
             let faceCount = faces.count
             let indexCount = faces.indexCountPerPrimitive
             let bytesPerIndex = faces.bytesPerIndex
             let facePointer = faces.buffer.contents()
-            var faceIndex = 0
-            while faceIndex < faceCount {
-                defer { faceIndex += stride }
-                let base = faceIndex * indexCount
+            for faceIndex in 0..<faceCount {
+                let startIndex = faceIndex * indexCount
                 var indices: [UInt32] = []
                 for corner in 0..<indexCount {
-                    let offset = (base + corner) * bytesPerIndex
+                    let offset = (startIndex + corner) * bytesPerIndex
                     let value: UInt32
                     if bytesPerIndex == 4 {
                         value = facePointer.advanced(by: offset).assumingMemoryBound(to: UInt32.self).pointee
@@ -49,18 +44,14 @@ enum MeshExtractor {
                     indices.append(value)
                 }
                 guard indices.count == 3,
-                      Int(indices[0]) < local.count,
-                      Int(indices[1]) < local.count,
-                      Int(indices[2]) < local.count else { continue }
-                let start = UInt32(mesh.vertices.count)
-                mesh.vertices.append(local[Int(indices[0])])
-                mesh.vertices.append(local[Int(indices[1])])
-                mesh.vertices.append(local[Int(indices[2])])
-                mesh.indices.append(contentsOf: [start, start + 1, start + 2])
+                      Int(indices[0]) < vertexCount,
+                      Int(indices[1]) < vertexCount,
+                      Int(indices[2]) < vertexCount else { continue }
+                mesh.indices.append(contentsOf: [base + indices[0], base + indices[1], base + indices[2]])
                 mesh.classes.append(classification(classes, faceIndex: faceIndex))
             }
         }
-        return mesh
+        return MeshSimplifier.simplified(mesh, maxTriangles: maxTriangles)
     }
 
     private static func classification(_ source: ARGeometrySource?, faceIndex: Int) -> UInt8 {

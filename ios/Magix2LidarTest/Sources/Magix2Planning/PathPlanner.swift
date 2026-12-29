@@ -53,12 +53,13 @@ public struct PathPlanner: Sendable {
         self.allowUnexploredVisible = allowUnexploredVisible
     }
 
-    public func plan(grid: OccupancyGrid, start: GroundPoint, goal: GroundPoint) -> PlanResult {
+    public func plan(grid: OccupancyGrid, start: GroundPoint, goal: GroundPoint, inflated cached: OccupancyGrid? = nil) -> PlanResult {
         if grid.state(at: goal) == .unknown && !allowUnexploredVisible {
             return .unknownDestination
         }
-        let inflated = inflate(grid)
-        guard let cells = astar(grid: inflated, start: start, goal: goal) else {
+        let inflated = cached ?? inflate(grid)
+        let safeStart = traversableStart(start, inflated: inflated) ?? start
+        guard let cells = astar(grid: inflated, start: safeStart, goal: goal) else {
             return .noPassage
         }
         let smoothed = smooth(cells, grid: inflated)
@@ -95,6 +96,26 @@ public struct PathPlanner: Sendable {
             }
         }
         return copy
+    }
+
+    /// Si le fauteuil est déjà dans la marge gonflée, on part de la cellule libre la plus proche.
+    public func traversableStart(_ start: GroundPoint, inflated: OccupancyGrid) -> GroundPoint? {
+        if inflated.state(at: start) != .occupied { return start }
+        let origin = inflated.cellCoord(for: start)
+        for radius in 1...12 {
+            for dz in -radius...radius {
+                for dx in -radius...radius {
+                    if max(abs(dx), abs(dz)) != radius { continue }
+                    let x = origin.x + dx
+                    let z = origin.z + dz
+                    guard let i = inflated.index(x: x, z: z) else { continue }
+                    if inflated.cells[i].state != .occupied {
+                        return inflated.worldCenter(x: x, z: z)
+                    }
+                }
+            }
+        }
+        return nil
     }
 
     public func hint(path: PlannedPath, pose: RigidPose) -> GuidanceHint {

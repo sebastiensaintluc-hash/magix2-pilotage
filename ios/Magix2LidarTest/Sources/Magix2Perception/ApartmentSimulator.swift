@@ -390,5 +390,35 @@ public struct ClassifiedMesh: Equatable, Sendable, Codable {
     public var maxHeight: Float {
         vertices.map(\.y).max() ?? 0
     }
+
+    public var minHeight: Float {
+        vertices.map(\.y).min() ?? 0
+    }
+
+    public var boundsCenter: SIMD3<Float> {
+        guard let first = vertices.first else { return .zero }
+        var minV = first
+        var maxV = first
+        for v in vertices {
+            minV = simd_min(minV, v)
+            maxV = simd_max(maxV, v)
+        }
+        return (minV + maxV) * 0.5
+    }
+
+    public var boundsExtent: Float {
+        guard let first = vertices.first else { return 1 }
+        var minV = first
+        var maxV = first
+        for v in vertices {
+            minV = simd_min(minV, v)
+            maxV = simd_max(maxV, v)
+        }
+        return max(max(maxV.x - minV.x, maxV.y - minV.y), maxV.z - minV.z)
+    }
+
+    public func sliced(aboveFloor height: Float, hideCeiling: Bool) -> ClassifiedMesh {
+        sliced(maxHeight: minHeight + height, hideCeiling: hideCeiling)
+    }
 }
 

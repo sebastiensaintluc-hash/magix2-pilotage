@@ -193,11 +193,12 @@ public struct Relocalizer: Sendable {
         case unavailable
     }
 
-    /// Recalage simulé : identité si le suivi est normal avant le délai.
+    /// Recalage : trouvé seulement si le suivi redevient normal avant le délai.
+    /// Après le délai, l’échec reste figé même si le suivi redevient normal.
     public func evaluate(elapsed: Float, tracking: TrackingQuality, mapped: Bool) -> Status {
         if !mapped { return .unavailable }
-        if tracking == .normal { return .found(.identity) }
         if elapsed >= timeoutSeconds { return .failed }
+        if tracking == .normal { return .found(.identity) }
         return .searching
     }
 }

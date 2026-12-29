@@ -19,37 +19,41 @@
 		A11D1DA20000000000000114 /* LidarSessionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000113 /* LidarSessionController.swift */; };
 		A11D1DA20000000000000116 /* MeshExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000115 /* MeshExtractor.swift */; };
 		A11D1DA20000000000000118 /* NavigationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000117 /* NavigationController.swift */; };
-		A11D1DA2000000000000011A /* GodViewCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000119 /* GodViewCanvas.swift */; };
-		A11D1DA2000000000000011C /* MapViewer3D.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA2000000000000011B /* MapViewer3D.swift */; };
-		A11D1DA2000000000000011E /* MapViewer3DCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA2000000000000011D /* MapViewer3DCanvas.swift */; };
-		A11D1DA20000000000000120 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA2000000000000011F /* RootView.swift */; };
-		A11D1DA20000000000000122 /* SettingsPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000121 /* SettingsPanelView.swift */; };
-		A11D1DA20000000000000124 /* StatusBannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000123 /* StatusBannerView.swift */; };
-		A11D1DA20000000000000126 /* VoiceCommandController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000125 /* VoiceCommandController.swift */; };
-		A11D1DA20000000000000128 /* DepthFrame.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000127 /* DepthFrame.swift */; };
-		A11D1DA2000000000000012A /* DepthSimulator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000129 /* DepthSimulator.swift */; };
-		A11D1DA2000000000000012C /* DepthZoneAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA2000000000000012B /* DepthZoneAnalyzer.swift */; };
-		A11D1DA2000000000000012E /* SafetyFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA2000000000000012D /* SafetyFilter.swift */; };
-		A11D1DA20000000000000130 /* SafetyModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA2000000000000012F /* SafetyModels.swift */; };
-		A11D1DA20000000000000132 /* ApartmentSimulator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000131 /* ApartmentSimulator.swift */; };
-		A11D1DA20000000000000134 /* CameraGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000133 /* CameraGeometry.swift */; };
-		A11D1DA20000000000000136 /* DepthProjector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000135 /* DepthProjector.swift */; };
-		A11D1DA20000000000000138 /* DetectionModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000137 /* DetectionModels.swift */; };
-		A11D1DA2000000000000013A /* FloorEstimator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000139 /* FloorEstimator.swift */; };
-		A11D1DA2000000000000013C /* MountCalibrator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA2000000000000013B /* MountCalibrator.swift */; };
-		A11D1DA2000000000000013E /* OccupancyGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA2000000000000013D /* OccupancyGrid.swift */; };
-		A11D1DA20000000000000140 /* PerceptionPipeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA2000000000000013F /* PerceptionPipeline.swift */; };
-		A11D1DA20000000000000142 /* SpatialTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000141 /* SpatialTypes.swift */; };
-		A11D1DA20000000000000144 /* WheelchairProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000143 /* WheelchairProfile.swift */; };
-		A11D1DA20000000000000146 /* MapLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000145 /* MapLibrary.swift */; };
-		A11D1DA20000000000000148 /* MapModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000147 /* MapModels.swift */; };
-		A11D1DA2000000000000014A /* VoiceCommandParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000149 /* VoiceCommandParser.swift */; };
-		A11D1DA2000000000000014C /* PathPlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA2000000000000014B /* PathPlanner.swift */; };
-		A11D1DA2000000000000014E /* SessionRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA2000000000000014D /* SessionRecorder.swift */; };
-		A11D1DA20000000000000150 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A11D1DA2000000000000014F /* Assets.xcassets */; };
-		A11D1DA20000000000000152 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000151 /* Preview Assets.xcassets */; };
-		A11D1DA20000000000000156 /* YOLOXNano.mlpackage in Resources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000155 /* YOLOXNano.mlpackage */; };
-		A11D1DA20000000000000158 /* LICENSE-YOLOX.txt in Resources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000157 /* LICENSE-YOLOX.txt */; };
+		A11D1DA2000000000000011A /* PerceptionWorker.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000119 /* PerceptionWorker.swift */; };
+		A11D1DA2000000000000011C /* GodViewCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA2000000000000011B /* GodViewCanvas.swift */; };
+		A11D1DA2000000000000011E /* MapViewer3D.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA2000000000000011D /* MapViewer3D.swift */; };
+		A11D1DA20000000000000120 /* MapViewer3DCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA2000000000000011F /* MapViewer3DCanvas.swift */; };
+		A11D1DA20000000000000122 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000121 /* RootView.swift */; };
+		A11D1DA20000000000000124 /* SettingsPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000123 /* SettingsPanelView.swift */; };
+		A11D1DA20000000000000126 /* StatusBannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000125 /* StatusBannerView.swift */; };
+		A11D1DA20000000000000128 /* VoiceCommandController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000127 /* VoiceCommandController.swift */; };
+		A11D1DA2000000000000012A /* DepthFrame.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000129 /* DepthFrame.swift */; };
+		A11D1DA2000000000000012C /* DepthSimulator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA2000000000000012B /* DepthSimulator.swift */; };
+		A11D1DA2000000000000012E /* DepthZoneAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA2000000000000012D /* DepthZoneAnalyzer.swift */; };
+		A11D1DA20000000000000130 /* SafetyFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA2000000000000012F /* SafetyFilter.swift */; };
+		A11D1DA20000000000000132 /* SafetyModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000131 /* SafetyModels.swift */; };
+		A11D1DA20000000000000134 /* ApartmentSimulator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000133 /* ApartmentSimulator.swift */; };
+		A11D1DA20000000000000136 /* CameraGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000135 /* CameraGeometry.swift */; };
+		A11D1DA20000000000000138 /* DepthProjector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000137 /* DepthProjector.swift */; };
+		A11D1DA2000000000000013A /* DetectionModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000139 /* DetectionModels.swift */; };
+		A11D1DA2000000000000013C /* FloorEstimator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA2000000000000013B /* FloorEstimator.swift */; };
+		A11D1DA2000000000000013E /* MeshSimplifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA2000000000000013D /* MeshSimplifier.swift */; };
+		A11D1DA20000000000000140 /* MountCalibrator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA2000000000000013F /* MountCalibrator.swift */; };
+		A11D1DA20000000000000142 /* OccupancyGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000141 /* OccupancyGrid.swift */; };
+		A11D1DA20000000000000144 /* PerceptionPipeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000143 /* PerceptionPipeline.swift */; };
+		A11D1DA20000000000000146 /* SpatialTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000145 /* SpatialTypes.swift */; };
+		A11D1DA20000000000000148 /* WheelchairProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000147 /* WheelchairProfile.swift */; };
+		A11D1DA2000000000000014A /* MapLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000149 /* MapLibrary.swift */; };
+		A11D1DA2000000000000014C /* MapLifecycle.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA2000000000000014B /* MapLifecycle.swift */; };
+		A11D1DA2000000000000014E /* MapModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA2000000000000014D /* MapModels.swift */; };
+		A11D1DA20000000000000150 /* VoiceCommandParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA2000000000000014F /* VoiceCommandParser.swift */; };
+		A11D1DA20000000000000152 /* InflationCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000151 /* InflationCache.swift */; };
+		A11D1DA20000000000000154 /* PathPlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000153 /* PathPlanner.swift */; };
+		A11D1DA20000000000000156 /* SessionRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000155 /* SessionRecorder.swift */; };
+		A11D1DA20000000000000158 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000157 /* Assets.xcassets */; };
+		A11D1DA2000000000000015A /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A11D1DA20000000000000159 /* Preview Assets.xcassets */; };
+		A11D1DA2000000000000015E /* YOLOXNano.mlpackage in Resources */ = {isa = PBXBuildFile; fileRef = A11D1DA2000000000000015D /* YOLOXNano.mlpackage */; };
+		A11D1DA20000000000000160 /* LICENSE-YOLOX.txt in Resources */ = {isa = PBXBuildFile; fileRef = A11D1DA2000000000000015F /* LICENSE-YOLOX.txt */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -66,38 +70,42 @@
 		A11D1DA20000000000000113 /* LidarSessionController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Magix2LidarTest/Session/LidarSessionController.swift"; sourceTree = SOURCE_ROOT; };
 		A11D1DA20000000000000115 /* MeshExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Magix2LidarTest/Session/MeshExtractor.swift"; sourceTree = SOURCE_ROOT; };
 		A11D1DA20000000000000117 /* NavigationController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Magix2LidarTest/Session/NavigationController.swift"; sourceTree = SOURCE_ROOT; };
-		A11D1DA20000000000000119 /* GodViewCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Magix2LidarTest/Views/GodViewCanvas.swift"; sourceTree = SOURCE_ROOT; };
-		A11D1DA2000000000000011B /* MapViewer3D.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Magix2LidarTest/Views/MapViewer3D.swift"; sourceTree = SOURCE_ROOT; };
-		A11D1DA2000000000000011D /* MapViewer3DCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Magix2LidarTest/Views/MapViewer3DCanvas.swift"; sourceTree = SOURCE_ROOT; };
-		A11D1DA2000000000000011F /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Magix2LidarTest/Views/RootView.swift"; sourceTree = SOURCE_ROOT; };
-		A11D1DA20000000000000121 /* SettingsPanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Magix2LidarTest/Views/SettingsPanelView.swift"; sourceTree = SOURCE_ROOT; };
-		A11D1DA20000000000000123 /* StatusBannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Magix2LidarTest/Views/StatusBannerView.swift"; sourceTree = SOURCE_ROOT; };
-		A11D1DA20000000000000125 /* VoiceCommandController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Magix2LidarTest/Voice/VoiceCommandController.swift"; sourceTree = SOURCE_ROOT; };
-		A11D1DA20000000000000127 /* DepthFrame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Safety/DepthFrame.swift"; sourceTree = SOURCE_ROOT; };
-		A11D1DA20000000000000129 /* DepthSimulator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Safety/DepthSimulator.swift"; sourceTree = SOURCE_ROOT; };
-		A11D1DA2000000000000012B /* DepthZoneAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Safety/DepthZoneAnalyzer.swift"; sourceTree = SOURCE_ROOT; };
-		A11D1DA2000000000000012D /* SafetyFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Safety/SafetyFilter.swift"; sourceTree = SOURCE_ROOT; };
-		A11D1DA2000000000000012F /* SafetyModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Safety/SafetyModels.swift"; sourceTree = SOURCE_ROOT; };
-		A11D1DA20000000000000131 /* ApartmentSimulator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Perception/ApartmentSimulator.swift"; sourceTree = SOURCE_ROOT; };
-		A11D1DA20000000000000133 /* CameraGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Perception/CameraGeometry.swift"; sourceTree = SOURCE_ROOT; };
-		A11D1DA20000000000000135 /* DepthProjector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Perception/DepthProjector.swift"; sourceTree = SOURCE_ROOT; };
-		A11D1DA20000000000000137 /* DetectionModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Perception/DetectionModels.swift"; sourceTree = SOURCE_ROOT; };
-		A11D1DA20000000000000139 /* FloorEstimator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Perception/FloorEstimator.swift"; sourceTree = SOURCE_ROOT; };
-		A11D1DA2000000000000013B /* MountCalibrator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Perception/MountCalibrator.swift"; sourceTree = SOURCE_ROOT; };
-		A11D1DA2000000000000013D /* OccupancyGrid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Perception/OccupancyGrid.swift"; sourceTree = SOURCE_ROOT; };
-		A11D1DA2000000000000013F /* PerceptionPipeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Perception/PerceptionPipeline.swift"; sourceTree = SOURCE_ROOT; };
-		A11D1DA20000000000000141 /* SpatialTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Perception/SpatialTypes.swift"; sourceTree = SOURCE_ROOT; };
-		A11D1DA20000000000000143 /* WheelchairProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Perception/WheelchairProfile.swift"; sourceTree = SOURCE_ROOT; };
-		A11D1DA20000000000000145 /* MapLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2World/MapLibrary.swift"; sourceTree = SOURCE_ROOT; };
-		A11D1DA20000000000000147 /* MapModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2World/MapModels.swift"; sourceTree = SOURCE_ROOT; };
-		A11D1DA20000000000000149 /* VoiceCommandParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2World/VoiceCommandParser.swift"; sourceTree = SOURCE_ROOT; };
-		A11D1DA2000000000000014B /* PathPlanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Planning/PathPlanner.swift"; sourceTree = SOURCE_ROOT; };
-		A11D1DA2000000000000014D /* SessionRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Recording/SessionRecorder.swift"; sourceTree = SOURCE_ROOT; };
-		A11D1DA2000000000000014F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Magix2LidarTest/Assets.xcassets"; sourceTree = SOURCE_ROOT; };
-		A11D1DA20000000000000151 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Magix2LidarTest/Preview Content/Preview Assets.xcassets"; sourceTree = SOURCE_ROOT; };
-		A11D1DA20000000000000153 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Magix2LidarTest/Info.plist"; sourceTree = SOURCE_ROOT; };
-		A11D1DA20000000000000155 /* YOLOXNano.mlpackage */ = {isa = PBXFileReference; lastKnownFileType = folder.mlpackage; path = "Models/YOLOXNano.mlpackage"; sourceTree = SOURCE_ROOT; };
-		A11D1DA20000000000000157 /* LICENSE-YOLOX.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Models/LICENSE-YOLOX.txt"; sourceTree = SOURCE_ROOT; };
+		A11D1DA20000000000000119 /* PerceptionWorker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Magix2LidarTest/Session/PerceptionWorker.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA2000000000000011B /* GodViewCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Magix2LidarTest/Views/GodViewCanvas.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA2000000000000011D /* MapViewer3D.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Magix2LidarTest/Views/MapViewer3D.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA2000000000000011F /* MapViewer3DCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Magix2LidarTest/Views/MapViewer3DCanvas.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA20000000000000121 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Magix2LidarTest/Views/RootView.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA20000000000000123 /* SettingsPanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Magix2LidarTest/Views/SettingsPanelView.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA20000000000000125 /* StatusBannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Magix2LidarTest/Views/StatusBannerView.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA20000000000000127 /* VoiceCommandController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Magix2LidarTest/Voice/VoiceCommandController.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA20000000000000129 /* DepthFrame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Safety/DepthFrame.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA2000000000000012B /* DepthSimulator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Safety/DepthSimulator.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA2000000000000012D /* DepthZoneAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Safety/DepthZoneAnalyzer.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA2000000000000012F /* SafetyFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Safety/SafetyFilter.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA20000000000000131 /* SafetyModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Safety/SafetyModels.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA20000000000000133 /* ApartmentSimulator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Perception/ApartmentSimulator.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA20000000000000135 /* CameraGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Perception/CameraGeometry.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA20000000000000137 /* DepthProjector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Perception/DepthProjector.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA20000000000000139 /* DetectionModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Perception/DetectionModels.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA2000000000000013B /* FloorEstimator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Perception/FloorEstimator.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA2000000000000013D /* MeshSimplifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Perception/MeshSimplifier.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA2000000000000013F /* MountCalibrator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Perception/MountCalibrator.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA20000000000000141 /* OccupancyGrid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Perception/OccupancyGrid.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA20000000000000143 /* PerceptionPipeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Perception/PerceptionPipeline.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA20000000000000145 /* SpatialTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Perception/SpatialTypes.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA20000000000000147 /* WheelchairProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Perception/WheelchairProfile.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA20000000000000149 /* MapLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2World/MapLibrary.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA2000000000000014B /* MapLifecycle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2World/MapLifecycle.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA2000000000000014D /* MapModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2World/MapModels.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA2000000000000014F /* VoiceCommandParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2World/VoiceCommandParser.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA20000000000000151 /* InflationCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Planning/InflationCache.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA20000000000000153 /* PathPlanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Planning/PathPlanner.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA20000000000000155 /* SessionRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Magix2Recording/SessionRecorder.swift"; sourceTree = SOURCE_ROOT; };
+		A11D1DA20000000000000157 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Magix2LidarTest/Assets.xcassets"; sourceTree = SOURCE_ROOT; };
+		A11D1DA20000000000000159 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Magix2LidarTest/Preview Content/Preview Assets.xcassets"; sourceTree = SOURCE_ROOT; };
+		A11D1DA2000000000000015B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Magix2LidarTest/Info.plist"; sourceTree = SOURCE_ROOT; };
+		A11D1DA2000000000000015D /* YOLOXNano.mlpackage */ = {isa = PBXFileReference; lastKnownFileType = folder.mlpackage; path = "Models/YOLOXNano.mlpackage"; sourceTree = SOURCE_ROOT; };
+		A11D1DA2000000000000015F /* LICENSE-YOLOX.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Models/LICENSE-YOLOX.txt"; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -126,8 +134,8 @@
 			children = (
 				A11D1DA20000000000000101 /* ContentView.swift */,
 				A11D1DA20000000000000107 /* Magix2LidarTestApp.swift */,
-				A11D1DA2000000000000014F /* Assets.xcassets */,
-				A11D1DA20000000000000153 /* Info.plist */,
+				A11D1DA20000000000000157 /* Assets.xcassets */,
+				A11D1DA2000000000000015B /* Info.plist */,
 				A11D1DA2000000000000000B /* Session */,
 				A11D1DA20000000000000012 /* Views */,
 				A11D1DA20000000000000014 /* Voice */,
@@ -147,6 +155,7 @@
 				A11D1DA20000000000000113 /* LidarSessionController.swift */,
 				A11D1DA20000000000000115 /* MeshExtractor.swift */,
 				A11D1DA20000000000000117 /* NavigationController.swift */,
+				A11D1DA20000000000000119 /* PerceptionWorker.swift */,
 			);
 			path = Session;
 			sourceTree = "<group>";
@@ -154,12 +163,12 @@
 		A11D1DA20000000000000012 /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				A11D1DA20000000000000119 /* GodViewCanvas.swift */,
-				A11D1DA2000000000000011B /* MapViewer3D.swift */,
-				A11D1DA2000000000000011D /* MapViewer3DCanvas.swift */,
-				A11D1DA2000000000000011F /* RootView.swift */,
-				A11D1DA20000000000000121 /* SettingsPanelView.swift */,
-				A11D1DA20000000000000123 /* StatusBannerView.swift */,
+				A11D1DA2000000000000011B /* GodViewCanvas.swift */,
+				A11D1DA2000000000000011D /* MapViewer3D.swift */,
+				A11D1DA2000000000000011F /* MapViewer3DCanvas.swift */,
+				A11D1DA20000000000000121 /* RootView.swift */,
+				A11D1DA20000000000000123 /* SettingsPanelView.swift */,
+				A11D1DA20000000000000125 /* StatusBannerView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -167,7 +176,7 @@
 		A11D1DA20000000000000014 /* Voice */ = {
 			isa = PBXGroup;
 			children = (
-				A11D1DA20000000000000125 /* VoiceCommandController.swift */,
+				A11D1DA20000000000000127 /* VoiceCommandController.swift */,
 			);
 			path = Voice;
 			sourceTree = "<group>";
@@ -196,11 +205,11 @@
 		A11D1DA20000000000000016 /* Magix2Safety */ = {
 			isa = PBXGroup;
 			children = (
-				A11D1DA20000000000000127 /* DepthFrame.swift */,
-				A11D1DA20000000000000129 /* DepthSimulator.swift */,
-				A11D1DA2000000000000012B /* DepthZoneAnalyzer.swift */,
-				A11D1DA2000000000000012D /* SafetyFilter.swift */,
-				A11D1DA2000000000000012F /* SafetyModels.swift */,
+				A11D1DA20000000000000129 /* DepthFrame.swift */,
+				A11D1DA2000000000000012B /* DepthSimulator.swift */,
+				A11D1DA2000000000000012D /* DepthZoneAnalyzer.swift */,
+				A11D1DA2000000000000012F /* SafetyFilter.swift */,
+				A11D1DA20000000000000131 /* SafetyModels.swift */,
 			);
 			path = Magix2Safety;
 			sourceTree = "<group>";
@@ -208,16 +217,17 @@
 		A11D1DA20000000000000017 /* Magix2Perception */ = {
 			isa = PBXGroup;
 			children = (
-				A11D1DA20000000000000131 /* ApartmentSimulator.swift */,
-				A11D1DA20000000000000133 /* CameraGeometry.swift */,
-				A11D1DA20000000000000135 /* DepthProjector.swift */,
-				A11D1DA20000000000000137 /* DetectionModels.swift */,
-				A11D1DA20000000000000139 /* FloorEstimator.swift */,
-				A11D1DA2000000000000013B /* MountCalibrator.swift */,
-				A11D1DA2000000000000013D /* OccupancyGrid.swift */,
-				A11D1DA2000000000000013F /* PerceptionPipeline.swift */,
-				A11D1DA20000000000000141 /* SpatialTypes.swift */,
-				A11D1DA20000000000000143 /* WheelchairProfile.swift */,
+				A11D1DA20000000000000133 /* ApartmentSimulator.swift */,
+				A11D1DA20000000000000135 /* CameraGeometry.swift */,
+				A11D1DA20000000000000137 /* DepthProjector.swift */,
+				A11D1DA20000000000000139 /* DetectionModels.swift */,
+				A11D1DA2000000000000013B /* FloorEstimator.swift */,
+				A11D1DA2000000000000013D /* MeshSimplifier.swift */,
+				A11D1DA2000000000000013F /* MountCalibrator.swift */,
+				A11D1DA20000000000000141 /* OccupancyGrid.swift */,
+				A11D1DA20000000000000143 /* PerceptionPipeline.swift */,
+				A11D1DA20000000000000145 /* SpatialTypes.swift */,
+				A11D1DA20000000000000147 /* WheelchairProfile.swift */,
 			);
 			path = Magix2Perception;
 			sourceTree = "<group>";
@@ -225,9 +235,10 @@
 		A11D1DA20000000000000018 /* Magix2World */ = {
 			isa = PBXGroup;
 			children = (
-				A11D1DA20000000000000145 /* MapLibrary.swift */,
-				A11D1DA20000000000000147 /* MapModels.swift */,
-				A11D1DA20000000000000149 /* VoiceCommandParser.swift */,
+				A11D1DA20000000000000149 /* MapLibrary.swift */,
+				A11D1DA2000000000000014B /* MapLifecycle.swift */,
+				A11D1DA2000000000000014D /* MapModels.swift */,
+				A11D1DA2000000000000014F /* VoiceCommandParser.swift */,
 			);
 			path = Magix2World;
 			sourceTree = "<group>";
@@ -235,7 +246,8 @@
 		A11D1DA20000000000000019 /* Magix2Planning */ = {
 			isa = PBXGroup;
 			children = (
-				A11D1DA2000000000000014B /* PathPlanner.swift */,
+				A11D1DA20000000000000151 /* InflationCache.swift */,
+				A11D1DA20000000000000153 /* PathPlanner.swift */,
 			);
 			path = Magix2Planning;
 			sourceTree = "<group>";
@@ -243,7 +255,7 @@
 		A11D1DA2000000000000001A /* Magix2Recording */ = {
 			isa = PBXGroup;
 			children = (
-				A11D1DA2000000000000014D /* SessionRecorder.swift */,
+				A11D1DA20000000000000155 /* SessionRecorder.swift */,
 			);
 			path = Magix2Recording;
 			sourceTree = "<group>";
@@ -251,8 +263,8 @@
 		A11D1DA20000000000000013 /* Models */ = {
 			isa = PBXGroup;
 			children = (
-				A11D1DA20000000000000155 /* YOLOXNano.mlpackage */,
-				A11D1DA20000000000000157 /* LICENSE-YOLOX.txt */,
+				A11D1DA2000000000000015D /* YOLOXNano.mlpackage */,
+				A11D1DA2000000000000015F /* LICENSE-YOLOX.txt */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -324,10 +336,10 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A11D1DA20000000000000150 /* Assets.xcassets in Resources */,
-				A11D1DA20000000000000152 /* Preview Assets.xcassets in Resources */,
-				A11D1DA20000000000000156 /* YOLOXNano.mlpackage in Resources */,
-				A11D1DA20000000000000158 /* LICENSE-YOLOX.txt in Resources */,
+				A11D1DA20000000000000158 /* Assets.xcassets in Resources */,
+				A11D1DA2000000000000015A /* Preview Assets.xcassets in Resources */,
+				A11D1DA2000000000000015E /* YOLOXNano.mlpackage in Resources */,
+				A11D1DA20000000000000160 /* LICENSE-YOLOX.txt in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -350,33 +362,37 @@
 				A11D1DA20000000000000114 /* LidarSessionController.swift in Sources */,
 				A11D1DA20000000000000116 /* MeshExtractor.swift in Sources */,
 				A11D1DA20000000000000118 /* NavigationController.swift in Sources */,
-				A11D1DA2000000000000011A /* GodViewCanvas.swift in Sources */,
-				A11D1DA2000000000000011C /* MapViewer3D.swift in Sources */,
-				A11D1DA2000000000000011E /* MapViewer3DCanvas.swift in Sources */,
-				A11D1DA20000000000000120 /* RootView.swift in Sources */,
-				A11D1DA20000000000000122 /* SettingsPanelView.swift in Sources */,
-				A11D1DA20000000000000124 /* StatusBannerView.swift in Sources */,
-				A11D1DA20000000000000126 /* VoiceCommandController.swift in Sources */,
-				A11D1DA20000000000000128 /* DepthFrame.swift in Sources */,
-				A11D1DA2000000000000012A /* DepthSimulator.swift in Sources */,
-				A11D1DA2000000000000012C /* DepthZoneAnalyzer.swift in Sources */,
-				A11D1DA2000000000000012E /* SafetyFilter.swift in Sources */,
-				A11D1DA20000000000000130 /* SafetyModels.swift in Sources */,
-				A11D1DA20000000000000132 /* ApartmentSimulator.swift in Sources */,
-				A11D1DA20000000000000134 /* CameraGeometry.swift in Sources */,
-				A11D1DA20000000000000136 /* DepthProjector.swift in Sources */,
-				A11D1DA20000000000000138 /* DetectionModels.swift in Sources */,
-				A11D1DA2000000000000013A /* FloorEstimator.swift in Sources */,
-				A11D1DA2000000000000013C /* MountCalibrator.swift in Sources */,
-				A11D1DA2000000000000013E /* OccupancyGrid.swift in Sources */,
-				A11D1DA20000000000000140 /* PerceptionPipeline.swift in Sources */,
-				A11D1DA20000000000000142 /* SpatialTypes.swift in Sources */,
-				A11D1DA20000000000000144 /* WheelchairProfile.swift in Sources */,
-				A11D1DA20000000000000146 /* MapLibrary.swift in Sources */,
-				A11D1DA20000000000000148 /* MapModels.swift in Sources */,
-				A11D1DA2000000000000014A /* VoiceCommandParser.swift in Sources */,
-				A11D1DA2000000000000014C /* PathPlanner.swift in Sources */,
-				A11D1DA2000000000000014E /* SessionRecorder.swift in Sources */,
+				A11D1DA2000000000000011A /* PerceptionWorker.swift in Sources */,
+				A11D1DA2000000000000011C /* GodViewCanvas.swift in Sources */,
+				A11D1DA2000000000000011E /* MapViewer3D.swift in Sources */,
+				A11D1DA20000000000000120 /* MapViewer3DCanvas.swift in Sources */,
+				A11D1DA20000000000000122 /* RootView.swift in Sources */,
+				A11D1DA20000000000000124 /* SettingsPanelView.swift in Sources */,
+				A11D1DA20000000000000126 /* StatusBannerView.swift in Sources */,
+				A11D1DA20000000000000128 /* VoiceCommandController.swift in Sources */,
+				A11D1DA2000000000000012A /* DepthFrame.swift in Sources */,
+				A11D1DA2000000000000012C /* DepthSimulator.swift in Sources */,
+				A11D1DA2000000000000012E /* DepthZoneAnalyzer.swift in Sources */,
+				A11D1DA20000000000000130 /* SafetyFilter.swift in Sources */,
+				A11D1DA20000000000000132 /* SafetyModels.swift in Sources */,
+				A11D1DA20000000000000134 /* ApartmentSimulator.swift in Sources */,
+				A11D1DA20000000000000136 /* CameraGeometry.swift in Sources */,
+				A11D1DA20000000000000138 /* DepthProjector.swift in Sources */,
+				A11D1DA2000000000000013A /* DetectionModels.swift in Sources */,
+				A11D1DA2000000000000013C /* FloorEstimator.swift in Sources */,
+				A11D1DA2000000000000013E /* MeshSimplifier.swift in Sources */,
+				A11D1DA20000000000000140 /* MountCalibrator.swift in Sources */,
+				A11D1DA20000000000000142 /* OccupancyGrid.swift in Sources */,
+				A11D1DA20000000000000144 /* PerceptionPipeline.swift in Sources */,
+				A11D1DA20000000000000146 /* SpatialTypes.swift in Sources */,
+				A11D1DA20000000000000148 /* WheelchairProfile.swift in Sources */,
+				A11D1DA2000000000000014A /* MapLibrary.swift in Sources */,
+				A11D1DA2000000000000014C /* MapLifecycle.swift in Sources */,
+				A11D1DA2000000000000014E /* MapModels.swift in Sources */,
+				A11D1DA20000000000000150 /* VoiceCommandParser.swift in Sources */,
+				A11D1DA20000000000000152 /* InflationCache.swift in Sources */,
+				A11D1DA20000000000000154 /* PathPlanner.swift in Sources */,
+				A11D1DA20000000000000156 /* SessionRecorder.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

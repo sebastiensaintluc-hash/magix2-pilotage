@@ -102,5 +102,6 @@ final class WorldTests: XCTestCase {
         XCTAssertEqual(relocalizer.evaluate(elapsed: 2, tracking: .limitedRelocalizing, mapped: true), .searching)
         XCTAssertEqual(relocalizer.evaluate(elapsed: 21, tracking: .limitedRelocalizing, mapped: true), .failed)
         XCTAssertEqual(relocalizer.evaluate(elapsed: 1, tracking: .normal, mapped: true), .found(.identity))
+        XCTAssertEqual(relocalizer.evaluate(elapsed: 21, tracking: .normal, mapped: true), .failed)
     }
 }

@@ -100,6 +100,39 @@ final class PlanningTests: XCTestCase {
         }
     }
 
+    func testStartInsideInflationStillPlansAndCacheHits() {
+        var grid = OccupancyGrid(originX: 0, originZ: 0, width: 80, height: 80)
+        fillFree(&grid)
+        occupy(&grid, x: 40, z: 40)
+        let planner = PathPlanner(profile: .magixII)
+        let start = grid.worldCenter(x: 40, z: 40)
+        let goal = grid.worldCenter(x: 60, z: 40)
+        let result = planner.plan(grid: grid, start: start, goal: goal)
+        switch result {
+        case .path, .unexplored:
+            break
+        default:
+            XCTFail("un départ dans la marge gonflée doit pouvoir sortir")
+        }
+        let cache = InflationCache()
+        let first = cache.inflated(grid: grid, planner: planner)
+        let second = cache.inflated(grid: grid, planner: planner)
+        XCTAssertEqual(first.revision, second.revision)
+        XCTAssertEqual(first.cells.map(\.state), second.cells.map(\.state))
+        var big = OccupancyGrid()
+        for i in 0..<800 {
+            let p = GroundPoint(x: Float(i % 40) * 0.15 - 3, z: Float(i / 40) * 0.15 - 3)
+            big.markOccupied(p, time: 1)
+            big.markOccupied(p, time: 2)
+            big.markOccupied(p, time: 3)
+        }
+        let t0 = Date()
+        _ = planner.inflate(big)
+        let ms = Date().timeIntervalSince(t0) * 1000
+        print(String(format: "inflation grille %dx%d : %.1f ms", big.width, big.height, ms))
+        XCTAssertLessThan(ms, 250)
+    }
+
     private func occupy(_ grid: inout OccupancyGrid, x: Int, z: Int) {
         let p = grid.worldCenter(x: x, z: z)
         grid.markOccupied(p, time: 0)

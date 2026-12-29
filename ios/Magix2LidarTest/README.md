@@ -111,7 +111,13 @@ Les cartes et sessions restent dans le dossier de l’appli, hors iCloud, hors d
 
 Sur l’iPhone, la simulation ne démarre que si vous touchez **Simulation**. Un échec ARKit affiche STOP et ne bascule pas en appartement synthétique. La carte démo n’est créée que sur le Simulateur.
 
-Le maillage classé ARKit est lu et enregistré avec la carte. La carte de localisation `ARWorldMap` est archivée à l’enregistrement 3D, puis rechargée au lancement. Si la position n’est pas retrouvée en 20 s, l’appli passe en mode sans carte.
+Le maillage classé ARKit est lu en entier, puis simplifié par regroupement de sommets pour garder une surface continue. La carte de localisation `ARWorldMap` est archivée avant de mettre la session en pause, puis la carte enregistrée devient active. Une carte sans `ARWorldMap` n’est pas rechargée dans un nouveau repère. Si la position n’est pas retrouvée en 20 s, la session repart sans carte et l’échec reste figé.
+
+Le travail LiDAR, le maillage, l’enregistrement disque et la détection tournent hors du thread principal. Les images en trop sont jetées. L’inflation de la grille est mise en cache : sur ce Mac, une grille 320×320 s’inflate en environ 44 ms en Debug.
+
+La grille part de 16 m autour de l’origine ARKit et s’étend dans toutes les directions, jusqu’à 48 m. Les cellules sont stockées de façon compacte.
+
+Le visualiseur 3D utilise SceneKit, se cadre sur les bornes réelles de la carte, et affiche lieux et chemins. La coupe en hauteur est relative au sol.
 
 La profondeur est tournée pour l’écran, mais la projection utilise les intrinsèques et les axes du capteur. La pose du fauteuil applique la calibration du support.
 
@@ -125,6 +131,6 @@ Le chemin est dessiné au sol dans la vue caméra ARKit, et sur la vue de dessus
 
 - YOLOX-**Nano** plutôt que YOLOX-S/L : 1,9 Mo, Apache 2.0 vérifiée. Sur Mac, le modèle chargé produit une détection sur une photo réelle (classe bus, score 0,90). Les classes retenues dans l’appli restent les classes d’intérieur.
 - RoomPlan n’est pas branché.
-- Le visualiseur 3D affiché, sur simulateur comme sur iPhone, est le rendu SwiftUI vérifié. RealityKit reste dans le projet, mais son rendu iPhone n’a pas pu être observé ici.
+- Le visualiseur 3D utilise SceneKit. Il a été vu sur le Simulateur, y compris avec un maillage décentré. Il n’a pas été vu sur l’iPhone lui-même.
 - `ros2 bag play` reste à confirmer sur un Mac où Jazzy est installé.
-- La cadence 20 Hz, la relocalisation réelle et le maillage d’un appartement entier restent à mesurer sur l’iPhone 17 Pro Max. Le traitement lourd n’est plus entièrement sur le thread principal, mais la charge d’un vrai logement n’a pas été relevée ici.
+- La cadence réelle, la relocalisation dans un logement et le maillage d’un appartement entier restent à mesurer sur l’iPhone 17 Pro Max.

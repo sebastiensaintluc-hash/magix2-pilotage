@@ -69,15 +69,23 @@ final class NavigationController: NSObject, ObservableObject {
 
     let session = ARSession()
     let voice = VoiceCommandController()
-    let detector = ObjectDetectionService()
+    nonisolated(unsafe) let detector = ObjectDetectionService()
 
     private let analyzer = DepthZoneAnalyzer()
     private let filter = SafetyFilter()
     private let apartment = ApartmentSimulator()
     private var pipeline: PerceptionPipeline
     private let library = MapLibrary.applicationSupportLibrary()
-    private let recorder = SessionRecorder()
+    private let recorder: SessionRecorder
+    nonisolated(unsafe) private let worker: PerceptionWorker
     private var planner: PathPlanner
+    private let inflationCache = InflationCache()
+    private var lifecycle = MapLifecycle()
+    private let workQueue = DispatchQueue(label: "fr.magix2.lidartest.work")
+    nonisolated(unsafe) private let workLock = NSLock()
+    nonisolated(unsafe) private var workBusy = false
+    private var lastDepthAt = Date.distantPast
+    private var watchdog: Timer?
     private var interfaceOrientation: UIInterfaceOrientation = .portrait
     private let feedback = FeedbackController()
     private var analyzerSettings = SafetySettings.default
@@ -105,6 +113,9 @@ final class NavigationController: NSObject, ObservableObject {
         self.profile = loadedProfile
         self.pipeline = PerceptionPipeline(profile: loadedProfile)
         self.planner = PathPlanner(profile: loadedProfile)
+        let recorder = SessionRecorder()
+        self.recorder = recorder
+        self.worker = PerceptionWorker(profile: loadedProfile, recorder: recorder)
         super.init()
         session.delegate = self
         session.delegateQueue = DispatchQueue(label: "fr.magix2.lidartest.session")
@@ -112,8 +123,12 @@ final class NavigationController: NSObject, ObservableObject {
         voice.onCommand = { [weak self] command in
             self?.handle(command)
         }
+        if let raw = UserDefaults.standard.string(forKey: "activeMapID") {
+            activeMapID = UUID(uuidString: raw)
+        }
         refreshMaps()
         applyLaunchScreen()
+        startWatchdog()
     }
 
     func start() {
@@ -135,16 +150,22 @@ final class NavigationController: NSObject, ObservableObject {
 
     func openDrive() {
         screen = .drive
+        let hasWorldMap = activeMapHasWorldMap()
+        lifecycle.startDrive(activeMapHasWorldMap: hasWorldMap)
+        resetSessionGeometry()
         startSensors()
-        relocStarted = Date()
-        if activeMapID != nil {
+        if hasWorldMap {
+            relocStarted = Date()
             relocStatus = "Recherche de ma position…"
+        } else {
+            relocStarted = nil
+            relocStatus = activeMapID == nil ? "" : "Carte sans localisation : nouvelle session."
         }
     }
 
     func openMaps() {
-        persistSnapshotIfNeeded()
         stopSensorsKeepingState()
+        lifecycle.leaveSession()
         refreshMaps()
         screen = .maps
         voice.stop()
@@ -226,10 +247,11 @@ final class NavigationController: NSObject, ObservableObject {
         }
     }
 
-    func saveFullMap() {
+    func saveFullMap(completion: ((UUID?) -> Void)? = nil) {
         guard let snapshot else {
             saveError = "Aucune donnée à enregistrer."
             statusMessage = saveError
+            completion?(nil)
             return
         }
         session.getCurrentWorldMap { [weak self] worldMap, error in
@@ -241,12 +263,14 @@ final class NavigationController: NSObject, ObservableObject {
                 } else if let error {
                     self.statusMessage = "Carte de localisation incomplète : \(error.localizedDescription)"
                 }
-                self.persistMap(snapshot: snapshot, worldMapData: data, kind: .full3D)
+                let id = self.persistMap(snapshot: snapshot, worldMapData: data, kind: .full3D)
+                completion?(id)
             }
         }
     }
 
-    private func persistMap(snapshot: PerceptionSnapshot, worldMapData: Data?, kind: MapKind) {
+    @discardableResult
+    private func persistMap(snapshot: PerceptionSnapshot, worldMapData: Data?, kind: MapKind) -> UUID? {
         let document = MapDocument(
             name: kind == .full3D ? "Carte \(formattedNow())" : "Instantané \(formattedNow())",
             kind: kind,
@@ -267,9 +291,51 @@ final class NavigationController: NSObject, ObservableObject {
             statusMessage = worldMapData == nil && !isSimulation
                 ? "Carte enregistrée sans relocalisation ARKit."
                 : "Carte enregistrée."
+            return document.id
         } catch {
             saveError = "Enregistrement de la carte impossible."
             statusMessage = saveError
+            return nil
+        }
+    }
+
+    private func activate(_ id: UUID) {
+        activeMapID = id
+        UserDefaults.standard.set(id.uuidString, forKey: "activeMapID")
+    }
+
+    private func activeMapHasWorldMap() -> Bool {
+        guard let activeMapID, let document = try? library.load(id: activeMapID) else { return false }
+        return document.worldMapData != nil
+    }
+
+    private func resetSessionGeometry() {
+        pipeline.resetGrid()
+        pipeline.mesh = ClassifiedMesh()
+        worker.resetGrid()
+        snapshot = nil
+        plannedPath = nil
+        inflationCache.invalidate()
+        latestMesh = nil
+    }
+
+    private func startWatchdog() {
+        watchdog?.invalidate()
+        watchdog = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { [weak self] _ in
+            Task { @MainActor in self?.checkSafetyFreshness() }
+        }
+    }
+
+    private func checkSafetyFreshness() {
+        guard screen == .drive || screen == .mapping || screen == .calibration else { return }
+        if isSimulation { return }
+        if Date().timeIntervalSince(lastDepthAt) > 0.5 {
+            decision = SafetyDecision(
+                state: .stop,
+                speedFactor: 0,
+                analysis: decision.analysis,
+                reason: "Plus d’image de profondeur. STOP."
+            )
         }
     }
 
@@ -296,23 +362,24 @@ final class NavigationController: NSObject, ObservableObject {
         if orientation != .unknown { interfaceOrientation = orientation }
     }
 
-    func plan(to point: GroundPoint) {
+    func plan(to point: GroundPoint, announce: Bool = true) {
         guard let snapshot else { return }
         planner.allowUnexploredVisible = allowUnexplored
         let start = GroundPoint(snapshot.wheelchairPose.translation)
-        switch planner.plan(grid: snapshot.grid, start: start, goal: point) {
+        let inflated = inflationCache.inflated(grid: snapshot.grid, planner: planner)
+        switch planner.plan(grid: snapshot.grid, start: start, goal: point, inflated: inflated) {
         case .path(let path), .unexplored(let path):
             plannedPath = path
             pathMessage = String(format: "Chemin proposé, %.1f m. Le joystick reste la commande.", path.lengthMeters)
-            voice.speak(pathMessage)
+            if announce { voice.speak(pathMessage) }
         case .noPassage:
             plannedPath = nil
             pathMessage = "Pas de passage"
-            voice.speak("Pas de passage")
+            if announce { voice.speak("Pas de passage") }
         case .unknownDestination:
             plannedPath = nil
             pathMessage = "Destination inconnue ou non cartographiée"
-            voice.speak(pathMessage)
+            if announce { voice.speak(pathMessage) }
         }
     }
 
@@ -340,7 +407,11 @@ final class NavigationController: NSObject, ObservableObject {
     func openMap(_ item: MapLibraryItem) {
         do {
             openedMap = try library.load(id: item.id)
-            sliceHeight = openedMap?.mesh?.maxHeight ?? 3
+            if let mesh = openedMap?.mesh {
+                sliceHeight = max(0.2, mesh.maxHeight - mesh.minHeight)
+            } else {
+                sliceHeight = 3
+            }
             viewer3D = false
             screen = .viewer
         } catch MapLibraryError.unsupportedVersion {
@@ -368,10 +439,12 @@ final class NavigationController: NSObject, ObservableObject {
 
     func startMapping() {
         mappingActive = true
-        pipeline.resetGrid()
+        lifecycle.startMapping()
+        resetSessionGeometry()
         places = []
         latestMesh = nil
         relocStatus = ""
+        relocStarted = nil
         screen = .mapping
         startSensors()
         if isSimulation {
@@ -381,12 +454,19 @@ final class NavigationController: NSObject, ObservableObject {
 
     func finishMapping() {
         mappingActive = false
+        statusMessage = "Enregistrement de la carte…"
         if isSimulation {
-            if let snapshot { persistMap(snapshot: snapshot, worldMapData: nil, kind: .full3D) }
-        } else {
-            saveFullMap()
+            if let snapshot, let id = persistMap(snapshot: snapshot, worldMapData: nil, kind: .full3D) {
+                activate(id)
+            }
+            openMaps()
+            return
         }
-        openMaps()
+        saveFullMap { [weak self] id in
+            guard let self else { return }
+            if let id { self.activate(id) }
+            self.openMaps()
+        }
     }
 
     func startCalibration() {
@@ -523,10 +603,7 @@ final class NavigationController: NSObject, ObservableObject {
     }
 
     private func persistSnapshotIfNeeded() {
-        if snapshot != nil, demoMapSaved == false {
-            saveSnapshot(kind: mappingActive ? .full3D : .snapshot2D)
-            demoMapSaved = true
-        }
+        // Aucune sauvegarde automatique cachée. L’utilisateur enregistre explicitement.
     }
 
     private func startLidar() {
@@ -551,11 +628,15 @@ final class NavigationController: NSObject, ObservableObject {
         // personSegmentationWithDepth n’est pas activé : la spec demande de vérifier
         // la coexistence avec sceneDepth et le maillage, et les personnes passent par Vision.
         relocResolved = false
-        if let activeMapID, let document = try? library.load(id: activeMapID), let data = document.worldMapData,
+        if !mappingActive, lifecycle.shouldLoadWorldMap,
+           let activeMapID, let document = try? library.load(id: activeMapID), let data = document.worldMapData,
            let worldMap = try? NSKeyedUnarchiver.unarchivedObject(ofClass: ARWorldMap.self, from: data) {
             configuration.initialWorldMap = worldMap
             relocStatus = "Recherche de ma position…"
             relocStarted = Date()
+        } else if mappingActive {
+            relocStarted = nil
+            relocStatus = ""
         }
         session.run(configuration, options: [.resetTracking, .removeExistingAnchors])
         statusMessage = "LiDAR actif. Aide à la conduite, aucune commande fauteuil."
@@ -618,7 +699,17 @@ final class NavigationController: NSObject, ObservableObject {
         let analysis = zoneAnalyzer.analyze(frame)
         let decision = filter.evaluate(analysis: analysis, settings: analyzerSettings)
         let image = showOverlay ? DepthColorizer.makeImage(from: frame, settings: analyzerSettings) : overlayImage
-        self.decision = decision
+        lastDepthAt = Date()
+        if !isSimulation && !tracking.allowsMapping {
+            self.decision = SafetyDecision(
+                state: .stop,
+                speedFactor: 0,
+                analysis: decision.analysis,
+                reason: "Suivi perdu. STOP."
+            )
+        } else {
+            self.decision = decision
+        }
         if showOverlay { overlayImage = image }
         feedback.handle(decision: decision, enabled: analyzerSettings.feedbackEnabled)
 
@@ -654,35 +745,53 @@ final class NavigationController: NSObject, ObservableObject {
             )
         }
         if let plannedPath, let snapshot = self.snapshot {
-            let inflated = planner.inflate(snapshot.grid)
+            let inflated = inflationCache.inflated(grid: snapshot.grid, planner: planner)
             let blocked = plannedPath.points.contains { inflated.state(at: $0) == .occupied }
             if blocked, Date().timeIntervalSince(lastReplan) > 0.6 {
                 lastReplan = Date()
-                plan(to: plannedPath.destination)
+                plan(to: plannedPath.destination, announce: false)
             }
         }
     }
 
     private func updateRelocalization(tracking: TrackingQuality) {
-        guard activeMapID != nil, let relocStarted else { return }
+        guard lifecycle.phase == .relocating, !lifecycle.relocFrozen, let relocStarted else { return }
         let elapsed = Float(Date().timeIntervalSince(relocStarted))
         switch Relocalizer().evaluate(elapsed: elapsed, tracking: tracking, mapped: true) {
         case .searching:
             relocStatus = "Recherche de ma position…"
         case .found:
+            lifecycle.markRelocated()
             relocStatus = "Position retrouvée"
             if !relocResolved {
                 relocResolved = true
                 loadActiveMapContents()
             }
         case .failed:
-            relocStatus = "Position non retrouvée"
+            lifecycle.markRelocFailed()
             relocResolved = true
+            relocStatus = "Position non retrouvée"
             places = []
             statusMessage = "Mode sans carte : lieux indisponibles."
+            resetSessionGeometry()
+            startLidarWithoutMap()
         case .unavailable:
             relocStatus = ""
         }
+    }
+
+    private func startLidarWithoutMap() {
+        let configuration = ARWorldTrackingConfiguration()
+        configuration.worldAlignment = .gravity
+        if ARWorldTrackingConfiguration.supportsSceneReconstruction(.meshWithClassification) {
+            configuration.sceneReconstruction = .meshWithClassification
+        }
+        if ARWorldTrackingConfiguration.supportsFrameSemantics(.smoothedSceneDepth) {
+            configuration.frameSemantics.insert(.smoothedSceneDepth)
+        } else if ARWorldTrackingConfiguration.supportsFrameSemantics(.sceneDepth) {
+            configuration.frameSemantics.insert(.sceneDepth)
+        }
+        session.run(configuration, options: [.resetTracking, .removeExistingAnchors])
     }
 
     private func refreshMaps() {
@@ -699,6 +808,7 @@ final class NavigationController: NSObject, ObservableObject {
         pipeline.grid = document.grid
         pipeline.trajectory = document.trajectory
         if let mesh = document.mesh { pipeline.mesh = mesh }
+        worker.replaceGrid(document.grid, trajectory: document.trajectory, mesh: document.mesh)
         places = document.places ?? []
         statusMessage = "Carte rechargée après relocalisation."
     }
@@ -764,13 +874,39 @@ final class NavigationController: NSObject, ObservableObject {
 
     func prepareViewerIfNeeded() {
         let args = ProcessInfo.processInfo.arguments
-        guard args.contains("-Magix2Viewer2D") || args.contains("-Magix2Viewer3D") else { return }
+        guard args.contains("-Magix2Viewer2D") || args.contains("-Magix2Viewer3D") || args.contains("-Magix2Viewer3DOffcenter") else { return }
         seedDemoMapIfNeeded()
-        refreshMaps()
-        if let item = maps.first {
-            openMap(item)
-            viewer3D = args.contains("-Magix2Viewer3D")
+        if args.contains("-Magix2Viewer3DOffcenter") {
+            seedOffcenterMap()
         }
+        refreshMaps()
+        let preferred = args.contains("-Magix2Viewer3DOffcenter")
+            ? maps.first(where: { $0.name.contains("décentrée") })
+            : maps.first(where: { $0.name.contains("synthétique") })
+        if let item = preferred ?? maps.first {
+            openMap(item)
+            viewer3D = args.contains("-Magix2Viewer3D") || args.contains("-Magix2Viewer3DOffcenter")
+            viewerDistance = max(viewerDistance, (openedMap?.mesh?.boundsExtent ?? 8) * 1.2)
+        }
+    }
+
+    private func seedOffcenterMap() {
+        if maps.contains(where: { $0.name.contains("décentrée") }) { return }
+        var mesh = ClassifiedMesh()
+        mesh.appendBox(min: SIMD3(18, 0, -14), max: SIMD3(22, 2.4, -10), classification: .wall)
+        mesh.appendBox(min: SIMD3(18, 0, -14), max: SIMD3(24, 0.05, -8), classification: .floor)
+        mesh.appendBox(min: SIMD3(22, 0, -14), max: SIMD3(24, 1.1, -12), classification: .table)
+        let document = MapDocument(
+            name: "Carte décentrée",
+            kind: .full3D,
+            profile: .magixII,
+            grid: OccupancyGrid(),
+            trajectory: [GroundPoint(x: 19, z: -13)],
+            mesh: mesh,
+            places: [NamedPlace(name: "atelier", point: GroundPoint(x: 20, z: -12))],
+            paths: [SavedPath(name: "essai", points: [GroundPoint(x: 19, z: -13), GroundPoint(x: 23, z: -9)])]
+        )
+        _ = try? library.save(document)
     }
 
     private func persistSettings() {
@@ -833,70 +969,138 @@ extension NavigationController: ARSessionDelegate {
     nonisolated func session(_ session: ARSession, didUpdate frame: ARFrame) {
         let depthData = frame.smoothedSceneDepth ?? frame.sceneDepth
         guard let depthData else { return }
+        workLock.lock()
+        if workBusy {
+            workLock.unlock()
+            return
+        }
+        workBusy = true
+        workLock.unlock()
+
         let transform = frame.camera.transform
         let tracking = Self.mapTracking(frame.camera.trackingState)
         let pixelBuffer = frame.capturedImage
         let intrinsics = frame.camera.intrinsics
         let imageResolution = frame.camera.imageResolution
+        let anchors = frame.anchors.compactMap { $0 as? ARMeshAnchor }
 
-        Task { @MainActor in
-            let now = Date()
-            guard now.timeIntervalSince(self.lastProcess) >= 1.0 / 20.0 else { return }
-            guard let depthFrame = DepthBufferConverter.makeFrame(from: depthData, orientation: self.interfaceOrientation) else { return }
-            self.lastProcess = now
-            self.lastFrame = depthFrame
-            // Les intrinsèques restent dans le repère capteur. La profondeur, elle, est tournée pour l’écran.
-            let sensorWidth = CVPixelBufferGetWidth(depthData.depthMap)
-            let sensorHeight = CVPixelBufferGetHeight(depthData.depthMap)
-            let scaleX = Float(sensorWidth) / Float(imageResolution.width)
-            let scaleY = Float(sensorHeight) / Float(imageResolution.height)
-            let cameraIntrinsics = CameraIntrinsics(
-                fx: intrinsics[0, 0] * scaleX,
-                fy: intrinsics[1, 1] * scaleY,
-                cx: intrinsics[2, 0] * scaleX,
-                cy: intrinsics[2, 1] * scaleY,
-                width: sensorWidth,
-                height: sensorHeight
-            )
-            self.lastIntrinsics = cameraIntrinsics
-            let capture = CaptureOrientation.from(self.interfaceOrientation)
-            if now.timeIntervalSince(self.lastDetect) >= 0.2, !self.detectionBusy {
-                self.lastDetect = now
-                self.detectionBusy = true
+        workQueue.async { [weak self] in
+            guard let self else { return }
+            let snapshotState = self.captureWorkerState()
+            let extractMesh = Date().timeIntervalSince(snapshotState.lastMesh) >= 0.5
+            if Date().timeIntervalSince(snapshotState.lastDetect) >= 0.2, !snapshotState.detectionBusy {
+                let capture = CaptureOrientation.from(snapshotState.orientation)
                 self.detector.detect(pixelBuffer: pixelBuffer, orientation: capture.visionOrientation) { detections in
                     Task { @MainActor in
                         self.lastDetections = detections
                         self.detectionBusy = false
                     }
                 }
-            }
-            if now.timeIntervalSince(self.lastMesh) >= 0.5 {
-                self.lastMesh = now
-                let anchors = session.currentFrame?.anchors.compactMap { $0 as? ARMeshAnchor } ?? []
-                if !anchors.isEmpty {
-                    self.latestMesh = MeshExtractor.classifiedMesh(from: anchors)
+                Task { @MainActor in
+                    self.lastDetect = Date()
+                    self.detectionBusy = true
                 }
             }
-            let cameraPose = RigidPose(matrix: transform)
-            let floorY = self.pipeline.lastFloorY
-            let wheelchair = CameraGeometry.wheelchairPose(
-                camera: cameraPose,
-                calibration: self.profile.calibration,
-                floorY: floorY
+            let output = self.worker.process(
+                WorkerInput(
+                    depthData: depthData,
+                    orientation: snapshotState.orientation,
+                    transform: transform,
+                    tracking: tracking,
+                    imageResolution: imageResolution,
+                    intrinsics: intrinsics,
+                    anchors: anchors,
+                    detections: snapshotState.detections,
+                    profile: snapshotState.profile,
+                    settings: snapshotState.settings,
+                    showOverlay: snapshotState.showOverlay,
+                    recording: snapshotState.recording,
+                    extractMesh: extractMesh,
+                    time: Float(Date().timeIntervalSince(snapshotState.sessionClock))
+                )
             )
-            let elapsed = Float(now.timeIntervalSince(self.sessionClock))
-            self.process(
-                frame: depthFrame,
-                cameraPose: cameraPose,
-                wheelchairPose: wheelchair,
-                intrinsics: cameraIntrinsics,
-                tracking: tracking,
-                detections: self.lastDetections,
-                mesh: self.latestMesh,
-                time: elapsed,
-                orientation: capture
-            )
-            self.updateRelocalization(tracking: tracking)
+            Task { @MainActor in
+                defer {
+                    self.finishWork()
+                }
+                guard let output else { return }
+                if extractMesh { self.lastMesh = Date() }
+                self.lastFrame = output.frame
+                self.lastIntrinsics = output.intrinsics
+                self.lastDepthAt = Date()
+                self.decision = output.decision
+                if let overlay = output.overlay { self.overlayImage = overlay }
+                self.feedback.handle(decision: output.decision, enabled: self.settings.feedbackEnabled)
+                self.snapshot = output.snapshot
+                self.aroundMe = self.worker.nearestObjects
+                if let mesh = output.mesh { self.latestMesh = mesh }
+                if !tracking.allowsMapping {
+                    self.statusMessage = output.snapshot.statusMessage
+                    self.plannedPath = nil
+                }
+                self.replanIfBlocked()
+                self.updateRelocalization(tracking: tracking)
+            }
+        }
+    }
+
+    nonisolated private func captureWorkerState() -> (
+        orientation: UIInterfaceOrientation,
+        detections: [RawDetection],
+        profile: WheelchairProfile,
+        settings: SafetySettings,
+        showOverlay: Bool,
+        recording: Bool,
+        lastMesh: Date,
+        lastDetect: Date,
+        detectionBusy: Bool,
+        sessionClock: Date
+    ) {
+        if Thread.isMainThread {
+            return MainActor.assumeIsolated { self.workerState() }
+        }
+        return DispatchQueue.main.sync { self.workerState() }
+    }
+
+    private func workerState() -> (
+        orientation: UIInterfaceOrientation,
+        detections: [RawDetection],
+        profile: WheelchairProfile,
+        settings: SafetySettings,
+        showOverlay: Bool,
+        recording: Bool,
+        lastMesh: Date,
+        lastDetect: Date,
+        detectionBusy: Bool,
+        sessionClock: Date
+    ) {
+        (
+            interfaceOrientation,
+            lastDetections,
+            profile,
+            analyzerSettings,
+            showOverlay,
+            recording,
+            lastMesh,
+            lastDetect,
+            detectionBusy,
+            sessionClock
+        )
+    }
+
+    nonisolated private func finishWork() {
+        workLock.lock()
+        workBusy = false
+        workLock.unlock()
+    }
+
+    private func replanIfBlocked() {
+        guard let plannedPath, let snapshot else { return }
+        let inflated = inflationCache.inflated(grid: snapshot.grid, planner: planner)
+        let blocked = plannedPath.points.contains { inflated.state(at: $0) == .occupied }
+        if blocked, Date().timeIntervalSince(lastReplan) > 0.6 {
+            lastReplan = Date()
+            plan(to: plannedPath.destination, announce: false)
         }
     }
 

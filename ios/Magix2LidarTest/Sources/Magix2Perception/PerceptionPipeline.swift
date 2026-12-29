@@ -26,6 +26,8 @@ public final class PerceptionPipeline: @unchecked Sendable {
     public var lastFloorY: Float
     public var mesh: ClassifiedMesh
     public var accumulateEnabled: Bool
+    private var rasterizedMeshCount = -1
+    private var cachedClasses: [UInt8] = []
 
     private let projector = DepthProjector()
     private var lastTrajectoryPoint: GroundPoint?
@@ -58,7 +60,10 @@ public final class PerceptionPipeline: @unchecked Sendable {
         time: Float,
         orientation: CaptureOrientation = .aligned
     ) -> PerceptionSnapshot {
-        if let mesh { self.mesh = mesh }
+        if let mesh {
+            self.mesh = mesh
+            rasterizedMeshCount = -1
+        }
         var status = tracking.frenchLabel
         let canMap = tracking.allowsMapping && accumulateEnabled
 
@@ -115,7 +120,14 @@ public final class PerceptionPipeline: @unchecked Sendable {
             }
         }
         let objects = tracker.update(detections, distances: distances, grounds: grounds)
-        let classes2D = rasterizeClasses()
+        let classes2D: [UInt8]
+        if self.mesh.triangleCount != rasterizedMeshCount || cachedClasses.count != grid.width * grid.height {
+            cachedClasses = rasterizeClasses()
+            rasterizedMeshCount = self.mesh.triangleCount
+            classes2D = cachedClasses
+        } else {
+            classes2D = cachedClasses
+        }
 
         return PerceptionSnapshot(
             grid: grid,

@@ -150,14 +150,8 @@ struct DriveView: View {
     private var background: some View {
         if controller.viewMode == .god {
             Color.black
-        } else if controller.isSimulation {
-            LinearGradient(colors: [Color(red: 0.08, green: 0.10, blue: 0.14), Color(red: 0.16, green: 0.18, blue: 0.22)], startPoint: .top, endPoint: .bottom)
         } else {
-            ARCameraView(
-                session: controller.session,
-                path: controller.plannedPath?.points ?? [],
-                floorY: controller.snapshot?.floorY ?? 0
-            )
+            Color.black
         }
     }
 
@@ -185,27 +179,37 @@ struct DriveView: View {
 
     private var cameraPane: some View {
         ZStack(alignment: .topLeading) {
+            if controller.isSimulation {
+                LinearGradient(colors: [Color(red: 0.08, green: 0.10, blue: 0.14), Color(red: 0.16, green: 0.18, blue: 0.22)], startPoint: .top, endPoint: .bottom)
+            } else {
+                ARCameraView(
+                    session: controller.session,
+                    path: controller.plannedPath?.points ?? [],
+                    floorY: controller.snapshot?.floorY ?? 0
+                )
+            }
             if controller.showOverlay, let image = controller.overlayImage {
                 Image(uiImage: image)
                     .resizable()
                     .interpolation(.none)
                     .scaledToFill()
                     .opacity(controller.settings.overlayOpacity)
-            } else {
-                Color.black.opacity(0.2)
             }
             if controller.showCameraLabels {
                 GeometryReader { geo in
+                    let imageSize = controller.overlayImage?.size ?? CGSize(width: 3, height: 4)
                     ForEach(controller.snapshot?.objects.filter { $0.missedFrames == 0 } ?? []) { object in
                         Text(object.label)
                             .font(.caption.bold())
                             .padding(6)
                             .background(.black.opacity(0.65))
                             .clipShape(Capsule())
-                            .position(
-                                x: CGFloat(object.box.midX) * geo.size.width,
-                                y: CGFloat(object.box.midY) * geo.size.height
-                            )
+                            .position(aspectFillPoint(
+                                nx: CGFloat(object.box.midX),
+                                ny: CGFloat(object.box.midY),
+                                imageSize: imageSize,
+                                viewSize: geo.size
+                            ))
                     }
                 }
             }
@@ -393,13 +397,16 @@ struct MapViewerScreen: View {
                     .frame(maxWidth: .infinity)
                     .background(Color.orange.opacity(0.9))
                 if controller.viewer3D, let mesh = controller.openedMap?.mesh {
-                    MapViewer3DCanvas(
+                    MapViewer3D(
                         mesh: mesh,
                         hideCeiling: controller.hideCeiling,
                         sliceHeight: controller.sliceHeight,
                         yaw: controller.viewerYaw,
                         pitch: controller.viewerPitch,
-                        distance: controller.viewerDistance
+                        distance: controller.viewerDistance,
+                        places: controller.openedMap?.places ?? [],
+                        path: controller.openedMap?.paths?.first?.points ?? [],
+                        floorY: mesh.minHeight
                     )
                 } else if let map = controller.openedMap {
                     GodViewCanvas(
@@ -471,7 +478,11 @@ struct MapViewerScreen: View {
                 hudButton(controller.viewer3D ? "2D" : "3D", "cube", compact: compact) { controller.viewer3D.toggle() }
                 hudButton(controller.hideCeiling ? "Plafond" : "Sans plafond", "square.split.1x2", compact: compact) { controller.hideCeiling.toggle() }
                 hudButton("Plus bas", "arrow.down", compact: compact) { controller.sliceHeight = max(0.2, controller.sliceHeight - 0.1) }
-                hudButton("Pleine hauteur", "arrow.up.to.line", compact: compact) { controller.sliceHeight = controller.openedMap?.mesh?.maxHeight ?? 3 }
+                hudButton("Pleine hauteur", "arrow.up.to.line", compact: compact) {
+                    if let mesh = controller.openedMap?.mesh {
+                        controller.sliceHeight = max(0.2, mesh.maxHeight - mesh.minHeight)
+                    }
+                }
             }
             HStack {
                 hudButton("Voix", "mic", compact: compact) { controller.voice.start() }
@@ -555,6 +566,19 @@ func bigButton(_ title: String, systemImage: String, action: @escaping () -> Voi
             .background(Color.white.opacity(0.12))
             .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
+}
+
+func aspectFillPoint(nx: CGFloat, ny: CGFloat, imageSize: CGSize, viewSize: CGSize) -> CGPoint {
+    let imageAspect = max(imageSize.width, 1) / max(imageSize.height, 1)
+    let viewAspect = max(viewSize.width, 1) / max(viewSize.height, 1)
+    let drawn: CGSize
+    if imageAspect > viewAspect {
+        drawn = CGSize(width: viewSize.height * imageAspect, height: viewSize.height)
+    } else {
+        drawn = CGSize(width: viewSize.width, height: viewSize.width / imageAspect)
+    }
+    let origin = CGPoint(x: (viewSize.width - drawn.width) / 2, y: (viewSize.height - drawn.height) / 2)
+    return CGPoint(x: origin.x + nx * drawn.width, y: origin.y + ny * drawn.height)
 }
 
 func hudButton(_ title: String, _ systemImage: String, compact: Bool, action: @escaping () -> Void) -> some View {
